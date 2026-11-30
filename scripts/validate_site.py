@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Validate the static site artifacts before they reach the GitHub Pages branch."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+DOMAIN = "redeemedhackerpro.com"
+SITEMAP = ROOT / "sitemap.xml"
+MANIFEST = ROOT / "content" / "published_manifest.json"
+ROBOTS = ROOT / "robots.txt"
+CNAME = ROOT / "CNAME"
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+
+def fail(message: str) -> None:
+    print(f"FAIL: {message}")
+    raise SystemExit(1)
+
+
+def site_file_for_url_path(path: str) -> Path:
+    decoded = unquote(path)
+    if decoded in ("", "/"):
+        relative = "index.html"
+    else:
+        relative = decoded.lstrip("/")
+        if relative.endswith("/"):
+            relative += "index.html"
+
+    candidate = (ROOT / relative).resolve()
+    try:
+        candidate.relative_to(ROOT.resolve())
+    except ValueError:
+        fail(f"sitemap path escapes repository root: {path!r}")
+    return candidate
+
+
+def main() -> None:
+    for required in (SITEMAP, MANIFEST, ROBOTS, CNAME, ROOT / "index.html",
+                     ROOT / "posts" / "index.html", ROOT / "privacy.html",
+                     ROOT / "terms.html"):
+        if not required.is_file():
+            fail(f"required site file is missing: {required.relative_to(ROOT)}")
+
+    cname = CNAME.read_text(encoding="utf-8").strip().lower()
+    if cname != DOMAIN:
+        fail(f"CNAME must be {DOMAIN!r}, found {cname!r}")
+
+    robots = ROBOTS.read_text(encoding="utf-8")
+    expected_sitemap = f"Sitemap: https://{DOMAIN}/sitemap.xml"
+    if expected_sitemap not in robots:
+        fail("robots.txt does not point to the production sitemap")
+
+    try:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        fail(f"published manifest is not valid JSON: {exc}")
+
+    items = manifest.get("items")
+    if not isinstance(items, list):
+        fail("published manifest must contain an items array")
+
+    manifest_paths: set[str] = set()
+    for number, item in enumerate(items, start=1):
+        if not isinstance(item, dict):
+            fail(f"manifest item {number} is not an object")
+        for key in ("date", "topic", "title", "category", "path", "content_hash"):
+            if not isinstance(item.get(key), str) or not item[key].strip():
+                fail(f"manifest item {number} has a missing or empty {key!r}")
+        try:
+            date.fromisoformat(item["date"])
+        except ValueError:
+            fail(f"manifest item {number} has an invalid ISO date: {item['date']!r}")
+
+        path = item["path"]
+        if not path.startswith("posts/") or not path.endswith(".html"):
+            fail(f"manifest item {number} has an invalid post path: {path!r}")
+        if path in manifest_paths:
+            fail(f"manifest contains a duplicate post path: {path}")
+        manifest_paths.add(path)
+
+        content_hash = item["content_hash"]
+        if not re.fullmatch(r"[0-9a-f]{64}", content_hash):
+            fail(f"manifest item {number} has an invalid SHA-256 content hash")
+        if not (ROOT / path).is_file():
+            fail(f"manifest references a missing article: {path}")
+
+    try:
+        xml_root = ET.parse(SITEMAP).getroot()
+    except (OSError, ET.ParseError) as exc:
+        fail(f"sitemap.xml is not well-formed XML: {exc}")
+
+    if not xml_root.tag.endswith("urlset"):
+        fail("sitemap root element must be urlset")
+
+    locations = xml_root.findall(f"{SITEMAP_NS}url/{SITEMAP_NS}loc")
+    if not locations:
+        fail("sitemap contains no URL entries")
+    if len(locations) > 50_000:
+        fail("sitemap exceeds the standard 50,000 URL limit")
+
+    sitemap_paths: set[str] = set()
+    for entry in locations:
+        if entry.text is None:
+            fail("sitemap contains an empty loc element")
+        url = urlparse(entry.text.strip())
+        if url.scheme != "https" or url.netloc.lower() != DOMAIN:
+            fail(f"sitemap contains an unexpected URL: {entry.text!r}")
+        if url.query or url.fragment:
+            fail(f"sitemap URL must not contain a query or fragment: {entry.text!r}")
+
+        path = url.path or "/"
+        if path in sitemap_paths:
+            fail(f"sitemap contains a duplicate URL path: {path}")
+        sitemap_paths.add(path)
+
+        target = site_file_for_url_path(path)
+        if not target.is_file():
+            fail(f"sitemap URL points to a missing site file: {entry.text!r}")
+
+    missing_from_sitemap = sorted(
+        path for path in manifest_paths
+        if "/" + path not in sitemap_paths
+    )
+    if missing_from_sitemap:
+        fail("published articles are missing from sitemap.xml: "
+             + ", ".join(missing_from_sitemap[:10]))
+
+    required_sitemap_paths = {
+        "/",
+        "/posts/",
+        "/privacy.html",
+        "/terms.html",
+        "/services/crypto-transactions.html",
+        "/services/wallet-security.html",
+        "/services/scam-awareness.html",
+        "/services/security-training.html",
+    }
+    missing_required = sorted(required_sitemap_paths - sitemap_paths)
+    if missing_required:
+        fail("required public pages are missing from sitemap.xml: "
+             + ", ".join(missing_required))
+
+    print(
+        "PASS: site integrity checks passed "
+        f"({len(manifest_paths)} manifest articles, "
+        f"{len(sitemap_paths)} sitemap URLs)."
+    )
+
+
+if __name__ == "__main__":
+    main()
