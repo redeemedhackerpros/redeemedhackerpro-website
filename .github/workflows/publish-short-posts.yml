@@ -17,47 +17,58 @@ on:
   schedule:
     - cron: "17 0,8,16 * * *"
 
-# Only the publishing job receives write access. Keep this workflow limited
-# to trusted pushes to the default repository branch and manual dispatch.
+# Default to read-only. The publishing job receives only the permissions
+# needed to prepare a reviewed content pull request.
 permissions:
   contents: read
 
 concurrency:
   group: short-post-publishing
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publish:
-    if: github.repository == 'redeemedhackerpros/redeemedhackerpro-website' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'redeemedhackerpros/redeemedhackerpro-website'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - name: Check out website
         uses: actions/checkout@v4
         with:
           ref: main
-          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Generate and check posts
+      - name: Generate and validate posts
         env:
           REQUESTED_LIMIT: ${{ github.event.inputs.limit || '1' }}
         run: |
           python scripts/generate_posts.py --limit "$REQUESTED_LIMIT"
 
-      - name: Save new posts and sitemap
-        run: |
-          if [[ -n "$(git status --porcelain)" ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add posts content/published_manifest.json sitemap.xml
-            git commit -m "Publish cybersecurity awareness posts and update sitemap"
-            git push origin HEAD:main
-          else
-            echo "No new posts or sitemap changes."
-          fi
+      - name: Create or update content review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/review-short-posts
+          delete-branch: true
+          base: main
+          title: "Review scheduled cybersecurity awareness posts"
+          commit-message: "Prepare cybersecurity awareness posts and sitemap for review"
+          body: |
+            ## Automated content review
+
+            This pull request contains generated cybersecurity awareness posts and
+            the associated manifest and sitemap changes.
+
+            Please review factual accuracy, wording, links, and brand fit before
+            merging. The workflow does not publish generated content directly to
+            the live site.
+          add-paths: |
+            posts/**
+            content/published_manifest.json
+            sitemap.xml
