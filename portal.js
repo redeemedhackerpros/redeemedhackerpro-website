@@ -1,5 +1,11 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
+// Keep the portal disabled until the live Supabase RLS policies have been
+// applied and verified with separate customer and staff test accounts.
+const PORTAL_LAUNCH_ENABLED = false;
+
+if (PORTAL_LAUNCH_ENABLED) {
+
 const config = window.RHP_SUPABASE_CONFIG || {};
 const key = config.publishableKey || '';
 const configured = Boolean(config.url && key && !key.includes('PASTE_YOUR_'));
@@ -494,4 +500,4 @@ if (supabase) {
     if (signingOut) return;
   });
 }
-\n}\n
+}
