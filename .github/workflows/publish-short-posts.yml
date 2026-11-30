@@ -15,7 +15,7 @@ on:
           - "4"
           - "5"
   schedule:
-    - cron: "17 0,8,16 * * *"
+    - cron: "17 9 * * 2,5"
 
 permissions:
   contents: read
