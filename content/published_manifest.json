@@ -591,6 +591,14 @@
       "category": "Data Protection",
       "path": "posts/2026/11/use-secure-file-sharing-5950eff5.html",
       "content_hash": "6a6345fb779dc51c61d30c4084040e98071a0d6aa343f55cecf6f9cf11179477"
+    },
+    {
+      "date": "2026-11-30",
+      "topic": "Verify a crypto address before sending",
+      "title": "Verify a crypto address before sending",
+      "category": "Crypto & Wallet Safety",
+      "path": "posts/2026/11/verify-a-crypto-address-before-sending-516647ea.html",
+      "content_hash": "442fa20e2e6b96774a3331cb97270d0b9ce9b79014476c4857574bfae2d27a2b"
     }
   ],
   "daily_counts": {
@@ -642,6 +650,6 @@
     "2026-11-27": 0,
     "2026-11-28": 0,
     "2026-11-29": 0,
-    "2026-11-30": 0
+    "2026-11-30": 1
   }
 }
