@@ -402,9 +402,18 @@ async function loadCases() {
   $('casesList').innerHTML = '<p class="empty">Loading cases…</p>';
 
   try {
-    const { data, error } = await supabase.from('customer_cases')
+    // Keep ordinary customer reads scoped even though database RLS remains
+    // the authoritative access-control boundary. Staff can see all cases only
+    // when the database confirms membership and the session has passed MFA.
+    let caseQuery = supabase.from('customer_cases')
       .select('id,subject,category,message,status,staff_response,created_at,updated_at')
       .order('created_at', { ascending: false });
+
+    if (!isStaff) {
+      caseQuery = caseQuery.eq('user_id', currentUser.id);
+    }
+
+    const { data, error } = await caseQuery;
     if (error) throw error;
 
     if (!data?.length) {
