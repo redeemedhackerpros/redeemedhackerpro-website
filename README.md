@@ -6,7 +6,7 @@ Redeemed Hacker Pro is an online cybersecurity and digital-safety agency. The pu
 
 - Production domain: https://redeemedhackerpro.com
 - Main entry point: `index.html`
-- Service pages: `services/`
+- Service pages: `services/` (including business cybersecurity awareness training)
 - Learning content: `posts/` and `content/`
 - Initial enquiry route: Google Forms, linked from the homepage
 - Direct support: support@redeemedhackerpro.com
@@ -16,7 +16,7 @@ Redeemed Hacker Pro is an online cybersecurity and digital-safety agency. The pu
 
 GitHub Pages publishes the `main` branch from the repository root. The `CNAME` file configures the custom domain. Do not change the Pages source, domain, or DNS records without a separate deployment review.
 
-The scheduled short-post workflow runs twice weekly and creates a content-review pull request; it does not push generated articles directly to `main`. It skips generation when a content-review PR is already open. The workflow uses pinned action commit SHAs and least-privilege job permissions. Generated security advice must be checked for factual accuracy, relevance, and brand fit before merging. It must not promise cryptocurrency recovery or guaranteed protection.
+The scheduled short-post workflow runs twice weekly and creates a content-review pull request; it does not push generated articles directly to `main`. It skips generation when a content-review PR is already open. Subject-level duplicate checks use normalized topics, curated topic groups, article headings, and conservative near-duplicate matching; tests run in CI. The workflow uses pinned action commit SHAs and least-privilege job permissions. Generated security advice must be checked for factual accuracy, relevance, and brand fit before merging. See `docs/GLOBAL-GROWTH-AND-CLIENT-ACQUISITION.md` for the internal go-to-market plan and outreach process. It must not promise cryptocurrency recovery or guaranteed protection.
 
 ## Customer portal status
 
