@@ -40,3 +40,15 @@ Review each generated post for:
 6. A useful title and description that reflect the substance of the page.
 
 Generated posts are drafts until a reviewer checks them and merges the content pull request.
+
+
+## Subject-level duplicate prevention
+
+The scheduled publishing script checks more than exact content hashes:
+- Normalize topic names and article headings, removing standard editorial title prefixes.
+- Reject a topic already present in the published manifest or an existing article heading.
+- Reject candidates whose curated `subject_group` is already represented in the published history. Use a shared group only when two topic ideas genuinely cover the same subject (for example, reviewing app permissions and reviewing connected-app access).
+- Apply conservative near-duplicate matching to catch minor wording changes without blocking every article in the same category.
+- Run the duplicate-detection unit tests as part of the site-integrity workflow.
+
+A new topic should add a genuinely different user problem, decision, or practical action. Do not evade a duplicate check by changing only the title prefix or a few words.
