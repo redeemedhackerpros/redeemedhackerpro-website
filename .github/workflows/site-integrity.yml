@@ -31,5 +31,8 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q scripts
 
+      - name: Test content subject duplicate detection
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+
       - name: Validate site artifacts
         run: python scripts/validate_site.py
