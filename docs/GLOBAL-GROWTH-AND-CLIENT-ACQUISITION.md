@@ -20,6 +20,14 @@ This matches the live service catalogue and avoids presenting unverified penetra
 
 The commercial implication is to sell a clear, scoped service and earn trust through useful education, proof of delivery, referrals and transparent limitations—not through exaggerated claims or large volumes of generic posts.
 
+### Current market signals checked on 30 November 2026
+
+- The National Cybersecurity Alliance's 2026 small-business survey, created with CISA, covers 1,000 SMB leaders across 10 industries. It reports that over half cannot confirm a clean security record, security tools are not always used effectively, and AI adoption has outpaced governance. This is a U.S. survey and should be treated as a directional signal, not a global market-size calculation: https://www.staysafeonline.org/articles/2026-small-business-cybersecurity-awareness-practices-survey
+- Upwork's current cybersecurity-training listings include a worldwide remote **37-hour Cybersecurity Foundations course** contract posted on 26 November 2026, with a listed budget of USD 2,600. The buyer asks for at least five years of cybersecurity experience and two years of teaching or mentoring, plus original course materials and recorded instruction. This is an individual contractor opportunity, not evidence that Redeemed Hacker Pro has already qualified. Pursue it only if the named trainer can truthfully document every required skill and experience; do not claim experience or certifications that are not held: https://www.upwork.com/freelance-jobs/apply/Instructor-hour-Cybersecurity-Foundations-course_~022125968263359619804/
+- Upwork's cybersecurity and information-security categories mix training, technical audits, penetration tests, software jobs, and unrelated work. A category search result is not a qualified lead; open and read the full brief, check its current status, and confirm the work matches the actual service capability before spending application credits: https://www.upwork.com/freelance-jobs/information-security-awareness/
+
+**Commercial decision:** Lead with the small-team awareness workshop and practical digital-safety guidance, where the existing website scope aligns. Treat larger platform tenders, penetration-test requests, technical audits, incident-response work, and enterprise procurement as out of scope unless Redeemed Hacker Pro later has the required delivery capability, insurance, qualifications, certifications, partners, and legal readiness.
+
 ## 2. Priority customer groups
 
 ### Primary: small digital-first businesses
