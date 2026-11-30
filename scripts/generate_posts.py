@@ -249,11 +249,6 @@ def main():
     if not limit: print(f'Daily cap reached ({MAX_PER_DAY}) for {today}; nothing published.'); return
     titles={norm(x.get('title','')) for x in items}; hashes={x.get('content_hash') for x in items}
     published_topics={normalize_subject(x.get('topic','')) for x in items if x.get('topic')}
-    published_groups={
-        subject_group_by_topic.get(topic_key, topic_key)
-        for topic_key in published_topics
-        if topic_key
-    }
     for f in POSTS.rglob('*.html') if POSTS.exists() else []:
         try: m=re.search(r'<h1>(.*?)</h1>',f.read_text(encoding='utf-8'),re.S|re.I)
         except OSError: continue
@@ -261,6 +256,13 @@ def main():
             article_title = html.unescape(m.group(1))
             titles.add(norm(article_title))
             published_topics.add(normalize_subject(article_title))
+    # Derive curated groups after scanning article headings as well as the
+    # manifest, so a post missing from the manifest cannot bypass group checks.
+    published_groups={
+        subject_group_by_topic.get(topic_key, topic_key)
+        for topic_key in published_topics
+        if topic_key
+    }
     created=[]
     for i,t in enumerate(topics):
         if len(created)>=limit: break
