@@ -81,7 +81,7 @@ Do not publish prices until actual delivery time, preparation, follow-up, paymen
 
 ## 4. The website conversion path
 
-The new business-awareness landing page is:
+The new business-awareness landing page presents the standard 90-minute online workshop. The public scope is supported by an internal facilitator guide, proposal template and onboarding/quality checklist, which must be used to prepare, contract and deliver each engagement. No service should be sold until the assigned facilitator can competently deliver the selected material and the commercial/legal details are complete.\n\nThe new business-awareness landing page is:
 
 - `/services/business-security-awareness.html`
 

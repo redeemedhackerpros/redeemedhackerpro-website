@@ -47,7 +47,7 @@ def site_file_for_url_path(path: str) -> Path:
 def main() -> None:
     for required in (SITEMAP, MANIFEST, ROBOTS, CNAME, ROOT / "index.html",
                      ROOT / "posts" / "index.html", ROOT / "privacy.html",
-                     ROOT / "terms.html", ROOT / "services" / "business-security-awareness.html"):
+                     ROOT / "terms.html", ROOT / "services" / "business-security-awareness.html", ROOT / "docs" / "SMALL-TEAM-CYBERSECURITY-AWARENESS-WORKSHOP.md", ROOT / "docs" / "CLIENT-PROPOSAL-AND-DELIVERY-TEMPLATE.md", ROOT / "docs" / "CLIENT-ONBOARDING-AND-QUALITY-CHECKLIST.md"):
         if not required.is_file():
             fail(f"required site file is missing: {required.relative_to(ROOT)}")
 
