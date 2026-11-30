@@ -15,7 +15,7 @@ Redeemed Hacker Pro is an online cybersecurity and digital-safety agency. The pu
 
 GitHub Pages currently publishes the `main` branch from the repository root. The `CNAME` file configures the custom domain. Do not change the Pages source, domain, or DNS records without a separate deployment review.
 
-The scheduled content workflow is being changed to create a pull request for review rather than push generated posts directly to `main`. Generated security advice must be checked for factual accuracy and must not promise recovery of cryptocurrency or guaranteed protection.
+The scheduled content workflow creates a review pull request and does not push generated posts directly to `main`. If a content-review PR is already open, the workflow leaves it unchanged. Generated security advice must be checked for factual accuracy and must not promise recovery of cryptocurrency or guaranteed protection.
 
 ## Customer portal
 
