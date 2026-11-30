@@ -6,6 +6,11 @@ ROOT=Path(__file__).resolve().parents[1]
 TOPICS_FILE=ROOT/'content/topics/topics.json'; MANIFEST=ROOT/'content/published_manifest.json'; POSTS=ROOT/'posts'
 MAX_PER_DAY=3; MAX_PER_RUN=5
 def norm(s): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s.lower())).strip()
+def canonical_topic(s):
+    value = norm(s)
+    return re.sub(r'^(?:quick security tip|small step,\s*stronger security|security habit to try|cybersecurity reminder)\s*:\s*', '', value, flags=re.I).strip()
+def display_topic_title(s):
+    return re.sub(r'^(?:quick security tip|small step,\s*stronger security|security habit to try|cybersecurity reminder)\s*:\s*', '', str(s or ''), flags=re.I).strip()
 def digest(s): return hashlib.sha256(norm(s).encode()).hexdigest()
 def slugify(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')[:70] or 'security-tip'
 def load(path,default):
@@ -30,7 +35,7 @@ def write_index(items):
     # URLs remain published and in the sitemap, but the index stays focused.
     latest_by_topic = {}
     for item in items:
-        topic_key = norm(item.get('topic') or item.get('title', ''))
+        topic_key = canonical_topic(item.get('topic') or item.get('title', ''))
         if not topic_key:
             continue
         previous = latest_by_topic.get(topic_key)
@@ -49,7 +54,7 @@ def write_index(items):
             f'<time>{html.escape(str(x.get("date", "")))}</time>'
             f'<span class="dash">—</span> '
             f'<a href="/{html.escape(str(x.get("path", "")), quote=True)}">'
-            f'{html.escape(str(x.get("title", "")))}</a> '
+            f'{html.escape(display_topic_title(x.get("title", "")))}</a> '
             f'<span class="category">'
             f'{html.escape(str(x.get("category", "")))}</span>'
             f'</li>'
