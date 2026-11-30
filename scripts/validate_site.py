@@ -2,6 +2,7 @@
 """Validate the static site artifacts before they reach the GitHub Pages branch."""
 from __future__ import annotations
 
+import html
 import json
 import re
 from datetime import date
@@ -161,6 +162,28 @@ def main() -> None:
     if missing_required:
         fail("required public pages are missing from sitemap.xml: "
              + ", ".join(missing_required))
+
+    # The public learning hub should show one entry per underlying topic.
+    posts_index = (ROOT / "posts" / "index.html").read_text(encoding="utf-8")
+    links = re.findall(r'<a\\b[^>]*href="/posts/[^"]+"[^>]*>(.*?)</a>',
+                       posts_index, flags=re.I | re.S)
+    if not links:
+        fail("learning hub contains no article links")
+
+    visible_topics: set[str] = set()
+    for raw_title in links:
+        title = html.unescape(re.sub(r"<[^>]+>", " ", raw_title))
+        title = re.sub(
+            r"^(?:quick security tip|small step,\\s*stronger security|"
+            r"security habit to try|cybersecurity reminder)\\s*:\\s*",
+            "",
+            title.strip(),
+            flags=re.I,
+        )
+        key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+        if key in visible_topics:
+            fail(f"learning hub repeats a core topic: {title!r}")
+        visible_topics.add(key)
 
     print(
         "PASS: site integrity checks passed "
