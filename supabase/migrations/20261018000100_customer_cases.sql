@@ -12,7 +12,7 @@ alter table public.staff_members enable row level security;
 -- Explicitly revoke client privileges as well, so table default grants cannot
 -- accidentally expose staff membership if project-level default privileges change.
 -- The security-definer is_case_staff() helper is owned by the trusted migration role.
-revoke all on table public.staff_members from anon, authenticated;
+revoke all on table public.staff_members from public, anon, authenticated;
 -- Manage staff membership only through the Supabase SQL editor / trusted admin tooling.
 
 create table if not exists public.customer_cases (
@@ -108,7 +108,7 @@ with check (
 
 -- Clients may read cases, but may only insert the limited customer-supplied columns.
 -- Staff updates are further restricted to status and the customer-visible response.
-revoke all on table public.customer_cases from anon, authenticated;
+revoke all on table public.customer_cases from public, anon, authenticated;
 grant select on table public.customer_cases to authenticated;
 grant insert (user_id, subject, category, message) on table public.customer_cases to authenticated;
 grant update (status, staff_response) on table public.customer_cases to authenticated;
