@@ -26,33 +26,20 @@
     <section class="intro">
       <p class="eyebrow">PRIVATE SUPPORT WORKSPACE</p>
       <h1>Customer <em>case portal</em></h1>
-      <p>Sign in to submit an enquiry and follow its progress. Please never include passwords, authentication codes, private keys, or recovery phrases in a case message.</p>
+      <p>The customer case portal is temporarily unavailable while we complete database access-control and security checks. You can still contact our support team using the secure enquiry form or support email below.</p>
     </section>
 
     <div id="configWarning" class="notice warning" hidden>Portal setup is not finished: add your Supabase publishable (or anon) key in <code>supabase-config.js</code> before testing.</div>
     <div id="message" class="notice" role="status" aria-live="polite" hidden></div>
 
-    <section id="authPanel" class="panel auth-panel">
-      <div class="panel-heading"><div><p class="eyebrow">ACCOUNT ACCESS</p><h2>Welcome</h2></div></div>
-      <div class="tabs" role="tablist" aria-label="Account action">
-        <button type="button" class="tab active" data-auth-mode="signin">Sign in</button>
-        <button type="button" class="tab" data-auth-mode="signup">Create account</button>
+    <section id="portalMaintenance" class="panel" role="status" aria-labelledby="portalMaintenanceTitle">
+      <div class="panel-heading">
+        <div><p class="eyebrow">TEMPORARILY UNAVAILABLE</p><h2 id="portalMaintenanceTitle">Portal security review in progress</h2></div>
       </div>
-      <form id="authForm">
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" minlength="8" autocomplete="current-password" required>
-        <button id="authSubmit" class="button primary" type="submit">Sign in</button>
-        <p class="hint">Use an email address you can access. Email confirmation may be required before your first sign-in.</p>
-      </form>
-      <form id="mfaForm" hidden>
-        <h3>Verify your authenticator</h3>
-        <p>Your account has an authenticator factor. Enter the current six-digit code from your authenticator app to continue.</p>
-        <label for="mfaCode">Authenticator code</label>
-        <input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
-        <button class="button primary" type="submit">Verify and continue</button>
-      </form>
+      <p>We are completing verification of customer-data access controls before enabling account registration and case history. Sign-in and new account creation are currently paused. This does not affect the main website or support email.</p>
+      <p>Please use the hosted enquiry form for a new request. Do not include passwords, one-time codes, private keys, wallet recovery phrases, or remote-access credentials.</p>
+      <p><a class="button primary" href="https://docs.google.com/forms/d/e/1FAIpQLSf1D1OU0ruyt_fryCF6kbecJG6_2llC8LgeuUm8p6et6rE-Tw/viewform" target="_blank" rel="noopener noreferrer">Open secure enquiry form ↗</a></p>
+      <p class="hint">Prefer email? Contact <a href="mailto:support@redeemedhackerpro.com">support@redeemedhackerpro.com</a>.</p>
     </section>
 
     <section id="workspace" hidden>
