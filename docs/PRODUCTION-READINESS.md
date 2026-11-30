@@ -32,10 +32,10 @@ The repository migration is a proposed starting point, not proof of live databas
 
 ## GitHub and publishing
 
-- [ ] Require pull requests for changes to `main`.
+- [x] Require pull requests for changes to `main` (active `Protect main branch` ruleset).
 - [ ] Require at least one independent review for production changes where staffing permits.
 - [ ] Require passing checks before merge.
-- [ ] Block force pushes and branch deletion on `main`.
+- [x] Block force pushes and branch deletion on `main` (active ruleset; no bypass actors).
 - [ ] Enable account 2FA for all repository collaborators.
 - [ ] Review collaborator access and remove accounts that no longer need write access.
 - [ ] Keep workflow permissions least-privilege and use Dependabot for GitHub Actions updates.
