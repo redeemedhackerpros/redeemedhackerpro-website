@@ -165,7 +165,7 @@ def main() -> None:
 
     # The public learning hub should show one entry per underlying topic.
     posts_index = (ROOT / "posts" / "index.html").read_text(encoding="utf-8")
-    links = re.findall(r'<a\\b[^>]*href="/posts/[^"]+"[^>]*>(.*?)</a>',
+    links = re.findall(r'<a\b[^>]*href="/posts/[^"]+"[^>]*>(.*?)</a>',
                        posts_index, flags=re.I | re.S)
     if not links:
         fail("learning hub contains no article links")
@@ -174,8 +174,8 @@ def main() -> None:
     for raw_title in links:
         title = html.unescape(re.sub(r"<[^>]+>", " ", raw_title))
         title = re.sub(
-            r"^(?:quick security tip|small step,\\s*stronger security|"
-            r"security habit to try|cybersecurity reminder)\\s*:\\s*",
+            r"^(?:quick security tip|small step,\s*stronger security|"
+            r"security habit to try|cybersecurity reminder)\s*:\s*",
             "",
             title.strip(),
             flags=re.I,
