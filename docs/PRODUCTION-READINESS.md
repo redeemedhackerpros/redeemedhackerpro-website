@@ -9,8 +9,8 @@ This checklist records the controls that must be verified before opening the cus
 - The portal frontend implements email/password authentication and TOTP MFA checks for staff.
 - The portal customer-case list should filter ordinary users to their own user ID. Database RLS remains authoritative.
 - The customer-case schema and RLS migration are in draft PR #2, not on `main`.
-- The scheduled publishing workflow previously committed generated content directly to `main`.
-- The main branch has no branch protection configured (checked during repository review).
+- The scheduled publishing workflow was changed in PR #6 to create a review pull request rather than push generated content directly to `main`; it skips a run while a content-review PR is already open.
+- The active `Protect main branch` ruleset requires pull requests, blocks force pushes, restricts branch deletion, and has no bypass actors. It currently requires 0 approving reviews, so an independent review is recommended even though it is not technically required by the ruleset.
 
 ## Supabase: required before real case data
 
@@ -32,10 +32,10 @@ The repository migration is a proposed starting point, not proof of live databas
 
 ## GitHub and publishing
 
-- [ ] Require pull requests for changes to `main`.
+- [x] Require pull requests for changes to `main` (active `Protect main branch` ruleset).
 - [ ] Require at least one independent review for production changes where staffing permits.
 - [ ] Require passing checks before merge.
-- [ ] Block force pushes and branch deletion on `main`.
+- [x] Block force pushes and branch deletion on `main` (active ruleset; no bypass actors).
 - [ ] Enable account 2FA for all repository collaborators.
 - [ ] Review collaborator access and remove accounts that no longer need write access.
 - [ ] Keep workflow permissions least-privilege and use Dependabot for GitHub Actions updates.
