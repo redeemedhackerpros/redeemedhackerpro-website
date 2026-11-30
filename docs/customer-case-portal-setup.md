@@ -29,9 +29,9 @@ Use Supabase Auth + Postgres Row Level Security (RLS) for customer sign-in and c
 
 ## Important implementation notes
 
-- The migration enables RLS and gives anonymous visitors no access to case records.
+- The migration enables RLS and explicitly revokes table privileges from PUBLIC, anon, and authenticated before granting only the required authenticated case operations.
 - Customers can read their own cases and insert a new case. They cannot set a status or staff response when creating it.
-- Staff membership is held in a table with RLS enabled and no client-facing policies. Grant staff access only from a trusted administrative path.
+- Staff membership is held in a table with RLS enabled, no client-facing policies, and explicit revocation of privileges from PUBLIC, anon, and authenticated. Grant staff access only from a trusted administrative path.
 - The `is_case_staff()` helper is a security-definer function with an empty search path and a narrow purpose. Review it with a database/security professional before production.
 - The schema does not yet implement login UI, password reset UI, email delivery, spam controls, case attachments, audit logging, or staff notifications. Those are follow-up work, not features that should be assumed to exist.
 - Do not ask customers to submit passwords, wallet seed phrases, private keys, authentication codes, or unrelated sensitive information in an enquiry.
