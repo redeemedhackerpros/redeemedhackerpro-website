@@ -9,6 +9,10 @@ create table if not exists public.staff_members (
 
 alter table public.staff_members enable row level security;
 -- Intentionally create no client-facing policies on staff_members.
+-- Explicitly revoke client privileges as well, so table default grants cannot
+-- accidentally expose staff membership if project-level default privileges change.
+-- The security-definer is_case_staff() helper is owned by the trusted migration role.
+revoke all on table public.staff_members from anon, authenticated;
 -- Manage staff membership only through the Supabase SQL editor / trusted admin tooling.
 
 create table if not exists public.customer_cases (
