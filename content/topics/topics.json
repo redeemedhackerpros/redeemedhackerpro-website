@@ -3,300 +3,350 @@
     "topic": "Use a password manager",
     "category": "Account Security",
     "tip": "A reputable password manager can help you create and store a different strong password for each account.",
-    "action": "Start with your main email account and enable multifactor authentication."
+    "action": "Start with your main email account and enable multifactor authentication.",
+    "subject_group": "use-a-password-manager"
   },
   {
     "topic": "Turn on multifactor authentication",
     "category": "Account Security",
     "tip": "Multifactor authentication adds a verification step beyond a password. An authenticator app or security key can reduce reliance on passwords alone.",
-    "action": "Enable it first on your email, financial, and administrator accounts."
+    "action": "Enable it first on your email, financial, and administrator accounts.",
+    "subject_group": "turn-on-multifactor-authentication"
   },
   {
     "topic": "Spot urgent-message scams",
     "category": "Scam Awareness",
     "tip": "Scammers may use urgency, threats, prizes, or unexpected account warnings to pressure people into acting before checking the facts.",
-    "action": "Pause and verify the request using a contact method you already trust."
+    "action": "Pause and verify the request using a contact method you already trust.",
+    "subject_group": "spot-urgent-message-scams"
   },
   {
     "topic": "Check links before signing in",
     "category": "Safe Browsing",
     "tip": "A familiar logo does not prove a website is genuine. Look closely at the domain and avoid signing in from unexpected messages.",
-    "action": "Open the service through a bookmark or by typing its known address yourself."
+    "action": "Open the service through a bookmark or by typing its known address yourself.",
+    "subject_group": "check-links-before-signing-in"
   },
   {
     "topic": "Update devices promptly",
     "category": "Device Security",
     "tip": "Software updates often include security fixes. Delaying them can leave known weaknesses unpatched.",
-    "action": "Turn on automatic updates where practical and restart when prompted."
+    "action": "Turn on automatic updates where practical and restart when prompted.",
+    "subject_group": "update-devices-promptly"
   },
   {
     "topic": "Back up important files",
     "category": "Data Protection",
     "tip": "A backup is useful only if it is available when original files are lost, damaged, or encrypted.",
-    "action": "Keep a separate backup and periodically test that you can restore a file."
+    "action": "Keep a separate backup and periodically test that you can restore a file.",
+    "subject_group": "back-up-important-files"
   },
   {
     "topic": "Be careful with public Wi-Fi",
     "category": "Safe Browsing",
     "tip": "Public Wi-Fi can be convenient, but you should still verify the network name and use websites and apps with secure connections.",
-    "action": "Avoid installing unknown certificates or ignoring browser security warnings."
+    "action": "Avoid installing unknown certificates or ignoring browser security warnings.",
+    "subject_group": "be-careful-with-public-wi-fi"
   },
   {
     "topic": "Review app permissions",
     "category": "Privacy",
     "tip": "Apps may request access to location, microphone, contacts, photos, or files even when those permissions are not needed for the feature you use.",
-    "action": "Review permissions periodically and remove access that is unnecessary."
+    "action": "Review permissions periodically and remove access that is unnecessary.",
+    "subject_group": "account-app-access-review"
   },
   {
     "topic": "Secure your home router",
     "category": "Network Security",
     "tip": "Router security starts with changing default administrator credentials and installing firmware updates when available.",
-    "action": "Review the router settings and use a strong Wi-Fi password with modern encryption."
+    "action": "Review the router settings and use a strong Wi-Fi password with modern encryption.",
+    "subject_group": "secure-your-home-router"
   },
   {
     "topic": "Do not reuse work passwords",
     "category": "Account Security",
     "tip": "If one service is breached, reused passwords can put other accounts at risk too.",
-    "action": "Use unique passwords, especially for email, administrator, and business accounts."
+    "action": "Use unique passwords, especially for email, administrator, and business accounts.",
+    "subject_group": "do-not-reuse-work-passwords"
   },
   {
     "topic": "Verify unexpected attachments",
     "category": "Scam Awareness",
     "tip": "Unexpected attachments can contain malicious files or lead to credential-stealing pages, even when the message appears familiar.",
-    "action": "Confirm with the sender through a separate channel before opening suspicious files."
+    "action": "Confirm with the sender through a separate channel before opening suspicious files.",
+    "subject_group": "verify-unexpected-attachments"
   },
   {
     "topic": "Keep recovery details current",
     "category": "Account Security",
     "tip": "Recovery email addresses and phone numbers help you regain access, but outdated details can make recovery difficult.",
-    "action": "Check recovery options on your most important accounts."
+    "action": "Check recovery options on your most important accounts.",
+    "subject_group": "keep-recovery-details-current"
   },
   {
     "topic": "Lock unattended devices",
     "category": "Device Security",
     "tip": "A screen lock helps prevent casual access when a laptop or phone is left unattended.",
-    "action": "Set a short automatic lock interval and use a PIN, password, or biometric unlock."
+    "action": "Set a short automatic lock interval and use a PIN, password, or biometric unlock.",
+    "subject_group": "lock-unattended-devices"
   },
   {
     "topic": "Use least privilege",
     "category": "Security Basics",
     "tip": "Accounts should have only the permissions needed for their tasks. Everyday work is safer when it does not require administrator access.",
-    "action": "Use a standard account for routine tasks when your device supports it."
+    "action": "Use a standard account for routine tasks when your device supports it.",
+    "subject_group": "use-least-privilege"
   },
   {
     "topic": "Check account sign-in alerts",
     "category": "Account Security",
     "tip": "Sign-in notifications can help you notice activity you do not recognize, though an alert alone does not prove an account was compromised.",
-    "action": "Review the account security page and change credentials if you confirm suspicious access."
+    "action": "Review the account security page and change credentials if you confirm suspicious access.",
+    "subject_group": "check-account-sign-in-alerts"
   },
   {
     "topic": "Avoid unknown USB devices",
     "category": "Device Security",
     "tip": "Unknown USB devices can expose a computer to malicious files or unsafe hardware behavior.",
-    "action": "Use devices from trusted sources and follow your organization's device policy."
+    "action": "Use devices from trusted sources and follow your organization's device policy.",
+    "subject_group": "avoid-unknown-usb-devices"
   },
   {
     "topic": "Protect sensitive screenshots",
     "category": "Privacy",
     "tip": "Screenshots can reveal email addresses, recovery codes, private conversations, customer details, or internal dashboards.",
-    "action": "Crop or redact sensitive information before sharing an image."
+    "action": "Crop or redact sensitive information before sharing an image.",
+    "subject_group": "protect-sensitive-screenshots"
   },
   {
     "topic": "Check website security warnings",
     "category": "Safe Browsing",
     "tip": "A browser certificate warning can indicate a connection problem or an attempt to intercept traffic.",
-    "action": "Do not bypass the warning to enter passwords or payment information."
+    "action": "Do not bypass the warning to enter passwords or payment information.",
+    "subject_group": "check-website-security-warnings"
   },
   {
     "topic": "Create an incident contact plan",
     "category": "Business Security",
     "tip": "During a suspected account compromise, people need to know who to contact and how to report it quickly.",
-    "action": "Keep trusted support contacts and response steps somewhere accessible offline."
+    "action": "Keep trusted support contacts and response steps somewhere accessible offline.",
+    "subject_group": "create-an-incident-contact-plan"
   },
   {
     "topic": "Think before sharing security details",
     "category": "Privacy",
     "tip": "Public posts can expose usernames, workplace details, travel plans, device information, and clues that help someone impersonate you.",
-    "action": "Share only the details needed for your purpose and redact private identifiers."
+    "action": "Share only the details needed for your purpose and redact private identifiers.",
+    "subject_group": "think-before-sharing-security-details"
   },
   {
     "topic": "Check QR codes before opening",
     "category": "Scam Awareness",
     "tip": "A QR code can hide a destination URL, so a code on a poster or message should not be treated as automatically trustworthy.",
-    "action": "Preview the destination and confirm the domain before entering information."
+    "action": "Preview the destination and confirm the domain before entering information.",
+    "subject_group": "check-qr-codes-before-opening"
   },
   {
     "topic": "Separate personal and work accounts",
     "category": "Business Security",
     "tip": "Keeping personal and work accounts separate can limit accidental sharing and make access changes easier when roles change.",
-    "action": "Use approved work accounts for business files and services."
+    "action": "Use approved work accounts for business files and services.",
+    "subject_group": "separate-personal-and-work-accounts"
   },
   {
     "topic": "Review connected apps",
     "category": "Privacy",
     "tip": "Third-party apps may retain access to an account after you stop using them.",
-    "action": "Remove integrations you no longer recognize or need from the service's official security settings."
+    "action": "Remove integrations you no longer recognize or need from the service's official security settings.",
+    "subject_group": "account-app-access-review"
   },
   {
     "topic": "Use secure file sharing",
     "category": "Data Protection",
     "tip": "Public file-sharing links can expose documents beyond the intended audience if access settings are too broad.",
-    "action": "Choose named recipients when possible and set an expiry date for sensitive links."
+    "action": "Choose named recipients when possible and set an expiry date for sensitive links.",
+    "subject_group": "use-secure-file-sharing"
   },
   {
     "topic": "Report suspected phishing",
     "category": "Scam Awareness",
     "tip": "Reporting suspicious messages can help service providers or an organization's security team investigate and warn others.",
-    "action": "Use the platform's report-phishing feature or your organization's approved reporting channel."
+    "action": "Use the platform's report-phishing feature or your organization's approved reporting channel.",
+    "subject_group": "report-suspected-phishing"
   },
   {
     "topic": "Verify a crypto address before sending",
     "category": "Crypto & Wallet Safety",
     "tip": "A wallet address copied from a message or website may be altered or incorrect, and blockchain transfers are often difficult or impossible to reverse.",
-    "action": "Compare the full destination in your trusted wallet before approving the transfer."
+    "action": "Compare the full destination in your trusted wallet before approving the transfer.",
+    "subject_group": "verify-a-crypto-address-before-sending"
   },
   {
     "topic": "Match the network to the receiving wallet",
     "category": "Crypto & Wallet Safety",
     "tip": "The same asset can exist on different blockchain networks, and sending through an unsupported network can delay access or cause permanent loss.",
-    "action": "Confirm the exact asset and network using the recipient's official deposit instructions."
+    "action": "Confirm the exact asset and network using the recipient's official deposit instructions.",
+    "subject_group": "match-the-network-to-the-receiving-wallet"
   },
   {
     "topic": "Read a transaction hash on the correct chain",
     "category": "Crypto Transaction Education",
     "tip": "A transaction hash identifies a transaction on a particular blockchain; it is not a password and does not prove who controls an address.",
-    "action": "Use the official explorer for the relevant network and compare the transaction details."
+    "action": "Use the official explorer for the relevant network and compare the transaction details.",
+    "subject_group": "read-a-transaction-hash-on-the-correct-chain"
   },
   {
     "topic": "Understand transaction confirmations",
     "category": "Crypto Transaction Education",
     "tip": "A confirmed on-chain transaction does not always mean an exchange or service has credited the receiving account; each platform may have its own processing rules.",
-    "action": "Check the recipient platform's official deposit status and confirmation requirements."
+    "action": "Check the recipient platform's official deposit status and confirmation requirements.",
+    "subject_group": "understand-transaction-confirmations"
   },
   {
     "topic": "Treat wallet recovery promises with caution",
     "category": "Crypto Scam Awareness",
     "tip": "No outside agent can guarantee recovery of stolen cryptocurrency, reverse a confirmed blockchain transfer, or safely restore access by asking for your seed phrase.",
-    "action": "Verify recovery advice with the wallet provider and report suspicious offers through official channels."
+    "action": "Verify recovery advice with the wallet provider and report suspicious offers through official channels.",
+    "subject_group": "treat-wallet-recovery-promises-with-caution"
   },
   {
     "topic": "Ignore direct-message wallet support",
     "category": "Crypto Scam Awareness",
     "tip": "Unexpected messages claiming to be wallet or exchange support are a common impersonation tactic, especially after someone discusses a problem publicly.",
-    "action": "Start support conversations from the provider's official website or app."
+    "action": "Start support conversations from the provider's official website or app.",
+    "subject_group": "ignore-direct-message-wallet-support"
   },
   {
     "topic": "Verify a wallet app before installing",
     "category": "Crypto & Wallet Safety",
     "tip": "Lookalike wallet apps and sponsored search results can imitate legitimate products and collect recovery phrases or login details.",
-    "action": "Follow the wallet maker's official download instructions and check the publisher."
+    "action": "Follow the wallet maker's official download instructions and check the publisher.",
+    "subject_group": "verify-a-wallet-app-before-installing"
   },
   {
     "topic": "Check the destination on your hardware wallet",
     "category": "Crypto & Wallet Safety",
     "tip": "A hardware wallet can display transaction details separately from your computer, helping you notice an address or amount that changed on screen.",
-    "action": "Read the address and amount on the device display before confirming."
+    "action": "Read the address and amount on the device display before confirming.",
+    "subject_group": "check-the-destination-on-your-hardware-wallet"
   },
   {
     "topic": "Review connected wallet approvals carefully",
     "category": "Crypto & Wallet Safety",
     "tip": "Some token approvals allow a smart contract to move specified assets; old or unfamiliar approvals may create unnecessary exposure.",
-    "action": "Review approvals with your wallet's trusted tools and understand the contract before changing them."
+    "action": "Review approvals with your wallet's trusted tools and understand the contract before changing them.",
+    "subject_group": "review-connected-wallet-approvals-carefully"
   },
   {
     "topic": "Preserve evidence after a suspected crypto scam",
     "category": "Crypto Scam Awareness",
     "tip": "A clear record can help an exchange, platform, or official reporting body understand what happened and when.",
-    "action": "Keep transaction hashes, timestamps, public addresses, messages, and receipts without sharing wallet secrets."
+    "action": "Keep transaction hashes, timestamps, public addresses, messages, and receipts without sharing wallet secrets.",
+    "subject_group": "preserve-evidence-after-a-suspected-crypto-scam"
   },
   {
     "topic": "Review exchange API key permissions",
     "category": "Crypto & Wallet Safety",
     "tip": "Exchange API keys may have trading, account, or withdrawal permissions, and unused keys can remain active longer than expected.",
-    "action": "Remove unknown keys and limit any required key to the permissions it needs."
+    "action": "Remove unknown keys and limit any required key to the permissions it needs.",
+    "subject_group": "review-exchange-api-key-permissions"
   },
   {
     "topic": "Use withdrawal address allowlists where supported",
     "category": "Crypto & Wallet Safety",
     "tip": "Some exchanges let account holders restrict withdrawals to previously approved addresses, which can add a useful control against unauthorized transfers.",
-    "action": "Review the platform's official allowlist and withdrawal-delay options."
+    "action": "Review the platform's official allowlist and withdrawal-delay options.",
+    "subject_group": "use-withdrawal-address-allowlists-where-supported"
   },
   {
     "topic": "Separate routine and administrator accounts",
     "category": "Business Security",
     "tip": "Using a dedicated administrator account for sensitive changes reduces the amount of time high-privilege access is exposed during ordinary work.",
-    "action": "Use standard accounts for daily activity and reserve admin access for approved tasks."
+    "action": "Use standard accounts for daily activity and reserve admin access for approved tasks.",
+    "subject_group": "separate-routine-and-administrator-accounts"
   },
   {
     "topic": "Protect your business email administrator",
     "category": "Business Security",
     "tip": "An email administrator account can reset access to many other services, so its compromise may affect the whole organization.",
-    "action": "Use strong unique credentials, phishing-resistant MFA, and limited administrator access."
+    "action": "Use strong unique credentials, phishing-resistant MFA, and limited administrator access.",
+    "subject_group": "protect-your-business-email-administrator"
   },
   {
     "topic": "Verify payment-detail changes independently",
     "category": "Business Security",
     "tip": "Fraudsters may impersonate suppliers or executives to request a change to bank or payment details using a convincing email or message.",
-    "action": "Confirm the change through a previously verified phone number or contact."
+    "action": "Confirm the change through a previously verified phone number or contact.",
+    "subject_group": "verify-payment-detail-changes-independently"
   },
   {
     "topic": "Revoke access when staff leave",
     "category": "Business Security",
     "tip": "Former staff may retain access to shared mailboxes, cloud files, devices, and third-party services if offboarding is incomplete.",
-    "action": "Use an offboarding checklist to disable accounts and review active sessions."
+    "action": "Use an offboarding checklist to disable accounts and review active sessions.",
+    "subject_group": "revoke-access-when-staff-leave"
   },
   {
     "topic": "Test a backup restoration",
     "category": "Data Protection",
     "tip": "A backup that has never been restored may be incomplete, corrupted, or missing files needed to resume work.",
-    "action": "Schedule a safe restore test and record what could not be recovered."
+    "action": "Schedule a safe restore test and record what could not be recovered.",
+    "subject_group": "test-a-backup-restoration"
   },
   {
     "topic": "Protect your customer-support inbox",
     "category": "Business Security",
     "tip": "A compromised support inbox can expose customer conversations and let an attacker impersonate your organization.",
-    "action": "Enable MFA, restrict mailbox access, and review forwarding rules regularly."
+    "action": "Enable MFA, restrict mailbox access, and review forwarding rules regularly.",
+    "subject_group": "protect-your-customer-support-inbox"
   },
   {
     "topic": "Secure your domain registrar account",
     "category": "Business Security",
     "tip": "Control of a domain registrar account can allow an attacker to change website or email routing and impersonate a business.",
-    "action": "Use MFA, unique credentials, and registrar security locks where available."
+    "action": "Use MFA, unique credentials, and registrar security locks where available.",
+    "subject_group": "secure-your-domain-registrar-account"
   },
   {
     "topic": "Use phishing-resistant MFA for administrators",
     "category": "Business Security",
     "tip": "Passkeys or hardware security keys can offer stronger protection against credential phishing than passwords and codes entered into a fake page.",
-    "action": "Enable a supported phishing-resistant method for privileged accounts."
+    "action": "Enable a supported phishing-resistant method for privileged accounts.",
+    "subject_group": "use-phishing-resistant-mfa-for-administrators"
   },
   {
     "topic": "Restrict access to shared customer files",
     "category": "Data Protection",
     "tip": "A shareable link set to public or anyone-with-the-link can expose customer information beyond the people who need it.",
-    "action": "Use named recipients, least-privilege access, and link expiry where supported."
+    "action": "Use named recipients, least-privilege access, and link expiry where supported.",
+    "subject_group": "restrict-access-to-shared-customer-files"
   },
   {
     "topic": "Create a clear phishing report route",
     "category": "Business Security",
     "tip": "People are more likely to report suspicious messages when they know which mailbox, button, or team is responsible for reviewing them.",
-    "action": "Publish one verified reporting route and explain what evidence to include."
+    "action": "Publish one verified reporting route and explain what evidence to include.",
+    "subject_group": "create-a-clear-phishing-report-route"
   },
   {
     "topic": "Keep account recovery codes private",
     "category": "Account Security",
     "tip": "Recovery codes can bypass a lost authenticator and may grant access to an account if someone else obtains them.",
-    "action": "Store recovery codes in a protected offline location and never send them to support."
+    "action": "Store recovery codes in a protected offline location and never send them to support.",
+    "subject_group": "keep-account-recovery-codes-private"
   },
   {
     "topic": "Verify suspicious support requests using known channels",
     "category": "Scam Awareness",
     "tip": "A caller or message can imitate a real employee or service provider, including using a familiar name or logo.",
-    "action": "End the unexpected conversation and contact the organization through a trusted number or website."
+    "action": "End the unexpected conversation and contact the organization through a trusted number or website.",
+    "subject_group": "verify-suspicious-support-requests-using-known-channels"
   },
   {
     "topic": "Plan how to isolate a compromised device",
     "category": "Incident Readiness",
     "tip": "A suspected compromised device may continue communicating with attackers or expose connected accounts if it remains in normal use.",
-    "action": "Follow a prepared incident plan and get qualified help before reconnecting it."
+    "action": "Follow a prepared incident plan and get qualified help before reconnecting it.",
+    "subject_group": "plan-how-to-isolate-a-compromised-device"
   }
 ]
