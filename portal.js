@@ -402,9 +402,17 @@ async function loadCases() {
   $('casesList').innerHTML = '<p class="empty">Loading cases…</p>';
 
   try {
-    const { data, error } = await supabase.from('customer_cases')
+    // Scope ordinary customer reads to the signed-in account in the UI.
+    // Supabase Row Level Security remains the authoritative access-control boundary.
+    let caseQuery = supabase.from('customer_cases')
       .select('id,subject,category,message,status,staff_response,created_at,updated_at')
       .order('created_at', { ascending: false });
+
+    if (!isStaff) {
+      caseQuery = caseQuery.eq('user_id', currentUser.id);
+    }
+
+    const { data, error } = await caseQuery;
     if (error) throw error;
 
     if (!data?.length) {
