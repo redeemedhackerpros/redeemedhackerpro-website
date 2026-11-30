@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report suspected security issues privately to the website operator using the monitored security contact address configured by the business: **[confirm and insert a monitored security email address]**.
+Please report suspected security issues privately to the website operator using the monitored security contact address configured by the business: **support@redeemedhackerpro.com** (the public support contact; a dedicated security mailbox may be added later).
 
 Include a concise description, the affected page or component, safe reproduction steps, and screenshots with secrets and personal information removed. Never include passwords, one-time codes, private keys, wallet recovery phrases, or other credentials.
 
