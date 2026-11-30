@@ -8,28 +8,31 @@ Redeemed Hacker Pro is an online cybersecurity and digital-safety agency. The pu
 - Main entry point: `index.html`
 - Service pages: `services/`
 - Learning content: `posts/` and `content/`
-- Public enquiry form: Google Forms link configured in `script.js`
-- Customer portal interface: `portal.html`, `portal.css`, and `portal.js`
+- Initial enquiry route: Google Forms, linked from the homepage
+- Direct support: support@redeemedhackerpro.com
+- Customer portal: `portal.html` (currently in maintenance mode)
 
-## Deployment
+## Deployment and publishing
 
-GitHub Pages currently publishes the `main` branch from the repository root. The `CNAME` file configures the custom domain. Do not change the Pages source, domain, or DNS records without a separate deployment review.
+GitHub Pages publishes the `main` branch from the repository root. The `CNAME` file configures the custom domain. Do not change the Pages source, domain, or DNS records without a separate deployment review.
 
-The scheduled content workflow creates a review pull request and does not push generated posts directly to `main`. If a content-review PR is already open, the workflow leaves it unchanged. Generated security advice must be checked for factual accuracy and must not promise recovery of cryptocurrency or guaranteed protection.
+The scheduled short-post workflow runs twice weekly and creates a content-review pull request; it does not push generated articles directly to `main`. It skips generation when a content-review PR is already open. The workflow uses pinned action commit SHAs and least-privilege job permissions. Generated security advice must be checked for factual accuracy, relevance, and brand fit before merging. It must not promise cryptocurrency recovery or guaranteed protection.
 
-## Customer portal
+## Customer portal status
 
-The portal frontend uses Supabase Auth and a browser-safe publishable key from `supabase-config.js`. A publishable key is public by design; never place a Supabase service-role key, database password, or other privileged secret in this repository.
+**The public customer portal is intentionally paused.** The live `portal.html` page displays a maintenance notice and does not load the sign-in or registration interface. Do not enable account creation or accept case data until the actual Supabase project has been inspected and the database controls have passed the test plan.
 
-**Do not use the portal for real customer case data until the database migration and Row Level Security (RLS) policies have been applied and tested in the actual Supabase project.** The migration currently lives in a draft pull request and is not evidence that the production database is configured. Test with two separate customer accounts and a staff account before launch.
+The proposed customer-case schema and RLS migration is stored in `supabase/migrations/20261018000100_customer_cases.sql`. It is source code only; merging it into GitHub does not execute it against Supabase. Before opening the portal, inspect the actual database and confirm whether any existing tables, policies, users, or data need to be preserved.
+
+The browser configuration in `supabase-config.js` contains a Supabase URL and public publishable key. A publishable key is designed for public browser use; it is not a service-role secret. Never place a service-role key, database password, or other privileged credential in this repository. Database access must be controlled by tested Row Level Security (RLS) policies.
 
 ## Local preview
 
-Open `index.html` in a browser for a basic static preview. The Supabase-backed portal requires the configured Supabase project and its authentication redirect settings; a local visual preview does not test database security.
+Open `index.html` in a browser for a basic static preview. The current portal maintenance page is also static. The previous portal feature code is not proof of a working backend or secure production database.
 
 ## Security and privacy
 
-- Never request passwords, one-time codes, wallet seed phrases, or private keys from customers.
-- Only perform security testing with explicit authorization and a defined scope.
-- Keep legal pages accurate to the actual data flows, service operator, retention rules, and applicable jurisdictions.
-- See `SECURITY.md` and `docs/PRODUCTION-READINESS.md` before making a production release.
+- Never request passwords, one-time codes, wallet seed phrases, private keys, or remote-access credentials from customers.
+- Only perform security testing with explicit authorization and a written scope.
+- Keep legal pages accurate to actual data flows, operator identity, retention rules, providers, and applicable jurisdictions.
+- See `SECURITY.md`, `docs/PRODUCTION-READINESS.md`, and `docs/customer-case-portal-setup.md` before a production release.
