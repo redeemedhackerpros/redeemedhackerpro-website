@@ -2,4 +2,4 @@ Contact: mailto:support@redeemedhackerpro.com
 Expires: 2027-11-30T23:59:59Z
 Preferred-Languages: en
 Canonical: https://redeemedhackerpro.com/.well-known/security.txt
-Policy: https://redeemedhackerpro.com/SECURITY.md
+Policy: https://github.com/redeemedhackerpros/redeemedhackerpro-website/blob/main/SECURITY.md
