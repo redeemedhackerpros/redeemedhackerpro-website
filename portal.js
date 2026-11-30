@@ -494,3 +494,4 @@ if (supabase) {
     if (signingOut) return;
   });
 }
+\n}\n
