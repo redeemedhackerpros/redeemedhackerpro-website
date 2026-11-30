@@ -40,16 +40,4 @@
     link.removeAttribute("target");
   });
 
-  // Redirect the existing enquiry form to Google Forms
-  const form = document.querySelector("#enquiry-form");
-
-  if (form) {
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-
-      // Open the official client enquiry form
-      window.location.href = ENQUIRY_FORM_URL;
-    });
-  }
-
 })();
