@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse, hashlib, html, json, re
+from content_dedup import find_duplicate_subject, normalize_subject
 from datetime import datetime, timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -237,25 +238,51 @@ def main():
     try: datetime.strptime(today,'%Y-%m-%d')
     except ValueError: raise SystemExit('--date must be YYYY-MM-DD')
     topics=load(TOPICS_FILE,[]); manifest=load(MANIFEST,{'items':[],'daily_counts':{}}); items=manifest.setdefault('items',[]); counts=manifest.setdefault('daily_counts',{})
+    subject_group_by_topic = {
+        normalize_subject(topic.get('topic', '')): normalize_subject(
+            topic.get('subject_group') or topic.get('topic', '')
+        )
+        for topic in topics
+        if topic.get('topic')
+    }
     already=int(counts.get(today,0)); limit=min(a.limit,max(0,MAX_PER_DAY-already))
     if not limit: print(f'Daily cap reached ({MAX_PER_DAY}) for {today}; nothing published.'); return
-    titles={norm(x.get('title','')) for x in items}; hashes={x.get('content_hash') for x in items}; published_topics={norm(x.get('topic','')) for x in items if x.get('topic')}
+    titles={norm(x.get('title','')) for x in items}; hashes={x.get('content_hash') for x in items}
+    published_topics={normalize_subject(x.get('topic','')) for x in items if x.get('topic')}
+    published_groups={
+        subject_group_by_topic.get(topic_key, topic_key)
+        for topic_key in published_topics
+        if topic_key
+    }
     for f in POSTS.rglob('*.html') if POSTS.exists() else []:
         try: m=re.search(r'<h1>(.*?)</h1>',f.read_text(encoding='utf-8'),re.S|re.I)
         except OSError: continue
-        if m: titles.add(norm(html.unescape(m.group(1))))
+        if m:
+            article_title = html.unescape(m.group(1))
+            titles.add(norm(article_title))
+            published_topics.add(normalize_subject(article_title))
     created=[]
     for i,t in enumerate(topics):
         if len(created)>=limit: break
         name=str(t.get('topic','')).strip(); category=str(t.get('category','Cybersecurity')).strip(); tip=str(t.get('tip','')).strip(); action=str(t.get('action','')).strip()
         if not name or not tip or not action: print(f'CHECK: skipped incomplete topic {name!r}'); continue
-        if norm(name) in published_topics: print(f'ALREADY PUBLISHED TOPIC: skipped {name}'); continue
+        subject_key = normalize_subject(name)
+        subject_group = subject_group_by_topic.get(subject_key, subject_key)
+        duplicate_reason = find_duplicate_subject(
+            name,
+            published_topics,
+            candidate_group=subject_group,
+            published_groups=published_groups,
+        )
+        if duplicate_reason:
+            print(f'DUPLICATE SUBJECT: skipped {name} ({duplicate_reason})')
+            continue
         title=name; body=tip; fp=digest(title+' '+body+' '+action)
         problems=check(title,body,action)
         if problems: print(f'CHECK: rejected {title!r}: {problems}'); continue
         if norm(title) in titles or fp in hashes: print(f'DUPLICATE: skipped {title}'); continue
         slug=slugify(name+'-'+hashlib.sha1(fp.encode()).hexdigest()[:8]); rel=Path('posts')/today[:4]/today[5:7]/(slug+'.html'); out=ROOT/rel; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(render(title,category,body,action,today),encoding='utf-8')
-        item={'date':today,'topic':name,'title':title,'category':category,'path':rel.as_posix(),'content_hash':fp}; items.append(item); created.append(item); titles.add(norm(title)); hashes.add(fp); published_topics.add(norm(name))
+        item={'date':today,'topic':name,'title':title,'category':category,'path':rel.as_posix(),'content_hash':fp}; items.append(item); created.append(item); titles.add(norm(title)); hashes.add(fp); published_topics.add(subject_key); published_groups.add(subject_group)
     counts[today]=already+len(created); MANIFEST.parent.mkdir(parents=True,exist_ok=True); MANIFEST.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); write_index(items); write_sitemap()
     print(f'Created {len(created)} post(s) for {today}; daily count {counts[today]}/{MAX_PER_DAY}.')
     for x in created: print(f'PASS: {x["path"]} — {x["title"]}')
