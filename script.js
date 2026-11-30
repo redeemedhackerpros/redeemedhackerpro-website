@@ -2,10 +2,6 @@
 (() => {
   "use strict";
 
-  // Google Form for Redeemed Hacker Pro client enquiries
-  const ENQUIRY_FORM_URL =
-    "https://docs.google.com/forms/d/e/1FAIpQLSf1D1OU0ruyt_fryCF6kbecJG6_2llC8LgeuUm8p6et6rE-Tw/viewform";
-
   // Mobile navigation
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#primary-nav");
@@ -34,10 +30,6 @@
     year.textContent = new Date().getFullYear();
   }
 
-  // Connect all website contact links to the Google Form
-  document.querySelectorAll('a[href*="#contact"]').forEach(link => {
-    link.href = ENQUIRY_FORM_URL;
-    link.removeAttribute("target");
-  });
-
+  // Keep contact anchors on the page so visitors see the enquiry disclosure
+  // and the direct support-email option before choosing an external form.
 })();
