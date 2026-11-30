@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from datetime import date
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlparse
 import xml.etree.ElementTree as ET
 
@@ -26,6 +25,10 @@ def fail(message: str) -> None:
 
 def site_file_for_url_path(path: str) -> Path:
     decoded = unquote(path)
+    path_parts = PurePosixPath(decoded).parts
+    if any(part in (".", "..") for part in path_parts):
+        fail(f"sitemap path contains traversal components: {path!r}")
+
     if decoded in ("", "/"):
         relative = "index.html"
     else:
@@ -79,7 +82,12 @@ def main() -> None:
             fail(f"manifest item {number} has an invalid ISO date: {item['date']!r}")
 
         path = item["path"]
-        if not path.startswith("posts/") or not path.endswith(".html"):
+        parts = PurePosixPath(path).parts
+        if (
+            not path.startswith("posts/")
+            or not path.endswith(".html")
+            or any(part in ("", ".", "..") for part in parts)
+        ):
             fail(f"manifest item {number} has an invalid post path: {path!r}")
         if path in manifest_paths:
             fail(f"manifest contains a duplicate post path: {path}")
@@ -88,7 +96,14 @@ def main() -> None:
         content_hash = item["content_hash"]
         if not re.fullmatch(r"[0-9a-f]{64}", content_hash):
             fail(f"manifest item {number} has an invalid SHA-256 content hash")
-        if not (ROOT / path).is_file():
+
+        posts_root = (ROOT / "posts").resolve()
+        article_path = (ROOT / path).resolve()
+        try:
+            article_path.relative_to(posts_root)
+        except ValueError:
+            fail(f"manifest article escapes the posts directory: {path!r}")
+        if not article_path.is_file():
             fail(f"manifest references a missing article: {path}")
 
     try:
