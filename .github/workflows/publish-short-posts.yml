@@ -17,21 +17,27 @@ on:
   schedule:
     - cron: "17 0,8,16 * * *"
 
+# Only the publishing job receives write access. Keep this workflow limited
+# to trusted pushes to the default repository branch and manual dispatch.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: short-post-publishing
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   publish:
+    if: github.repository == 'redeemedhackerpros/redeemedhackerpro-website' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out website
         uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -51,7 +57,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add posts content/published_manifest.json sitemap.xml
             git commit -m "Publish cybersecurity awareness posts and update sitemap"
-            git push
+            git push origin HEAD:main
           else
             echo "No new posts or sitemap changes."
           fi
