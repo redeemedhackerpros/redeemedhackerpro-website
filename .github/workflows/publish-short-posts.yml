@@ -18,7 +18,7 @@ on:
     - cron: "17 0,8,16 * * *"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: short-post-publishing
@@ -26,32 +26,63 @@ concurrency:
 
 jobs:
   publish:
+    if: github.repository == 'redeemedhackerpros/redeemedhackerpro-website'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Check out website
         uses: actions/checkout@v4
         with:
           ref: main
 
+      - name: Check for an existing content-review PR
+        id: existing_pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          count="$(gh pr list --state open --base main --head automation/review-short-posts --json number --jq 'length')"
+          if [[ "$count" -gt 0 ]]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "An open content-review PR already exists; leaving it unchanged for review."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python
+        if: steps.existing_pr.outputs.exists != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Generate and check posts
+      - name: Generate and validate posts
+        if: steps.existing_pr.outputs.exists != 'true'
         env:
           REQUESTED_LIMIT: ${{ github.event.inputs.limit || '1' }}
         run: |
           python scripts/generate_posts.py --limit "$REQUESTED_LIMIT"
 
-      - name: Save new posts and sitemap
-        run: |
-          if [[ -n "$(git status --porcelain)" ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add posts content/published_manifest.json sitemap.xml
-            git commit -m "Publish cybersecurity awareness posts and update sitemap"
-            git push
-          else
-            echo "No new posts or sitemap changes."
-          fi
+      - name: Create a content review pull request
+        if: steps.existing_pr.outputs.exists != 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/review-short-posts
+          delete-branch: true
+          base: main
+          title: "Review scheduled cybersecurity awareness posts"
+          commit-message: "Prepare cybersecurity awareness posts and sitemap for review"
+          body: |
+            ## Automated content review
+
+            This pull request contains generated cybersecurity awareness posts and
+            the associated manifest and sitemap changes.
+
+            Please review factual accuracy, wording, links, and brand fit before
+            merging. The workflow does not publish generated content directly to
+            the live site.
+          add-paths: |
+            posts/**
+            content/published_manifest.json
+            sitemap.xml
