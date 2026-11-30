@@ -1,7 +1,6 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
 // Keep the portal disabled until the live Supabase RLS policies have been
 // applied and verified with separate customer and staff test accounts.
+// Restore the Supabase client import and set this flag to true only after approval.
 const PORTAL_LAUNCH_ENABLED = false;
 
 if (PORTAL_LAUNCH_ENABLED) {
