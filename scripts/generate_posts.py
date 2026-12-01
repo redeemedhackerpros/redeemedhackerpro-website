@@ -23,7 +23,7 @@ def check(title,body,action):
     if any(re.search(p,combined,re.I) for p in [r'\b100%\s+secure\b',r'\bguaranteed\s+protection\b',r'\bimpossible to hack\b',r'\bzero risk\b']): errors.append('absolute/misleading security claim')
     return errors
 def render(title,category,body,action,date):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{html.escape(body, quote=True)}"><title>{html.escape(title)} | Redeemed Hacker Pro</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><style>:root{{--bg:#07101f;--panel:#0c1b30;--cyan:#42d9f4;--green:#70f4c5;--text:#edf5ff;--muted:#a4b5cc;--border:rgba(100,180,230,.2)}}*{{box-sizing:border-box}}body{{margin:0;background:radial-gradient(ellipse at top,#102746 0%,#07101f 55%);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.75;min-height:100vh}}.wrap{{width:min(900px,calc(100% - 32px));margin:0 auto;padding:28px 0 70px}}header{{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 28px;border-bottom:1px solid var(--border)}}.brand{{font-weight:800;letter-spacing:-.04em;font-size:19px}}.brand span{{color:var(--cyan)}}.tag{{font:12px 'DM Mono',monospace;color:var(--green);letter-spacing:.08em;text-transform:uppercase}}a{{color:var(--cyan);text-decoration:none}}a:hover{{text-decoration:underline}}.back{{display:inline-block;margin:26px 0;color:var(--green);font-size:14px}}article{{margin-top:12px;padding:clamp(24px,6vw,54px);border:1px solid var(--border);border-radius:22px;background:linear-gradient(145deg,rgba(12,27,48,.96),rgba(7,16,31,.96));box-shadow:0 24px 80px rgba(0,0,0,.22)}}.meta{{font:12px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}}h1{{font-size:clamp(30px,6vw,48px);line-height:1.15;letter-spacing:-.045em;margin:22px 0;color:white}}.rule{{height:3px;width:68px;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:5px;margin:24px 0}}.body{{font-size:17px;color:#d7e4f4}}.action{{margin-top:30px;padding:20px 22px;border:1px solid rgba(112,244,197,.3);border-radius:14px;background:rgba(112,244,197,.06)}}.action strong{{display:block;color:var(--green);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}}.note{{margin-top:30px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}}footer{{padding:24px 0;color:var(--muted);font-size:12px;text-align:center}}@media(max-width:500px){{.tag{{font-size:10px}}.wrap{{width:calc(100% - 22px)}}}}</style></head><body><div class="wrap"><header><div class="brand">REDEEMED <span>HACKER PRO</span></div><div class="tag">Security awareness</div></header><a class="back" href="/posts/">&#8592; All cybersecurity posts</a><article><div class="meta">{html.escape(category)} &nbsp; / &nbsp; <time datetime="{html.escape(date, quote=True)}">{html.escape(date)}</time></div><h1>{html.escape(title)}</h1><div class="rule"></div><p class="body">{html.escape(body)}</p><div class="action"><strong>Try this</strong>{html.escape(action)}</div><p class="note">Cybersecurity awareness information. Adapt advice to your device, account, and organization policies.</p></article><footer>&copy; Redeemed Hacker Pro &middot; Stay aware. Stay secure.</footer></div></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{html.escape(body, quote=True)}"><title>{html.escape(title)} | Redeemed Hacker Pro</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><style>:root{{--bg:#07101f;--panel:#0c1b30;--cyan:#42d9f4;--green:#70f4c5;--text:#edf5ff;--muted:#a4b5cc;--border:rgba(100,180,230,.2)}}*{{box-sizing:border-box}}body{{margin:0;background:radial-gradient(ellipse at top,#102746 0%,#07101f 55%);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.75;min-height:100vh}}.wrap{{width:min(900px,calc(100% - 32px));margin:0 auto;padding:28px 0 70px}}header{{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 28px;border-bottom:1px solid var(--border)}}.brand{{font-weight:800;letter-spacing:-.04em;font-size:19px}}.brand span{{color:var(--cyan)}}.tag{{font:12px 'DM Mono',monospace;color:var(--green);letter-spacing:.08em;text-transform:uppercase}}a{{color:var(--cyan);text-decoration:none}}a:hover{{text-decoration:underline}}.back{{display:inline-block;margin:26px 0;color:var(--green);font-size:14px}}article{{margin-top:12px;padding:clamp(24px,6vw,54px);border:1px solid var(--border);border-radius:22px;background:linear-gradient(145deg,rgba(12,27,48,.96),rgba(7,16,31,.96));box-shadow:0 24px 80px rgba(0,0,0,.22)}}.meta{{font:12px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}}h1{{font-size:clamp(30px,6vw,48px);line-height:1.15;letter-spacing:-.045em;margin:22px 0;color:white}}.rule{{height:3px;width:68px;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:5px;margin:24px 0}}.body{{font-size:17px;color:#d7e4f4}}.action{{margin-top:30px;padding:20px 22px;border:1px solid rgba(112,244,197,.3);border-radius:14px;background:rgba(112,244,197,.06)}}.action strong{{display:block;color:var(--green);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}}.note{{margin-top:30px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}}footer{{padding:24px 0;color:var(--muted);font-size:12px;text-align:center}}.featured-cta{{margin:0 0 24px;border-color:rgba(112,244,197,.35)}}.featured-cta h2{{margin:8px 0;color:white;font-size:clamp(22px,4vw,30px);line-height:1.2}}.featured-cta p{{margin:8px 0 16px;color:var(--muted)}}.cta-links{{display:flex;flex-wrap:wrap;gap:10px}}.cta-links a{{display:inline-block;padding:9px 13px;border:1px solid var(--border);border-radius:9px}}@media(max-width:500px){{.tag{{font-size:10px}}.wrap{{width:calc(100% - 22px)}}}}</style></head><body><div class="wrap"><header><div class="brand">REDEEMED <span>HACKER PRO</span></div><div class="tag">Security awareness</div></header><a class="back" href="/posts/">&#8592; All cybersecurity posts</a><article><div class="meta">{html.escape(category)} &nbsp; / &nbsp; <time datetime="{html.escape(date, quote=True)}">{html.escape(date)}</time></div><h1>{html.escape(title)}</h1><div class="rule"></div><p class="body">{html.escape(body)}</p><div class="action"><strong>Try this</strong>{html.escape(action)}</div><p class="note">Cybersecurity awareness information. Adapt advice to your device, account, and organization policies.</p></article><footer>&copy; Redeemed Hacker Pro &middot; Stay aware. Stay secure.</footer></div></body></html>'''
 def write_index(items):
     POSTS.mkdir(parents=True, exist_ok=True)
 
@@ -178,6 +178,16 @@ footer {{
   <div class="eyebrow">Learn · Protect · Stay aware</div>
   <h1>Cybersecurity Short Posts</h1>
   <p class="intro">Practical cybersecurity awareness tips to help you stay safer online.</p>
+  <section class="panel featured-cta" aria-label="Business cybersecurity workshop">
+    <div class="eyebrow">FOR SMALL BUSINESSES AND DIGITAL TEAMS</div>
+    <h2>Turn good security advice into safer team habits.</h2>
+    <p class="intro">Explore RHP's practical 90-minute live online cybersecurity-awareness workshop, request a written proposal or start with the free checklist.</p>
+    <div class="cta-links">
+      <a href="/services/business-security-awareness.html">Explore the 90-minute workshop</a>
+      <a href="mailto:support@redeemedhackerpro.com?subject=Request%20a%20business%20workshop%20proposal">Request a proposal by email</a>
+      <a href="/small-business-cybersecurity-checklist.html">Get the free checklist</a>
+    </div>
+  </section>
   <section class="panel">
     <ol>{listing}</ol>
   </section>
@@ -191,29 +201,73 @@ footer {{
 
 
 def write_sitemap():
-    """Generate sitemap.xml from site pages and published HTML posts."""
+    """Canonicalize near-duplicate post versions and generate a canonical-only sitemap."""
     site_url = "https://redeemedhackerpro.com"
     sitemap_path = ROOT / "sitemap.xml"
+    manifest = load(MANIFEST, {"items": []})
+    items = manifest.get("items", [])
+
+    # Select the newest published URL for each normalized topic. Older versions
+    # remain live for existing links, but point search engines to this canonical.
+    latest_by_topic = {}
+    for item in items:
+        topic_key = normalize_subject(item.get("topic") or item.get("title", ""))
+        if not topic_key:
+            continue
+        previous = latest_by_topic.get(topic_key)
+        if previous is None or item.get("date", "") >= previous.get("date", ""):
+            latest_by_topic[topic_key] = item
+
+    for item in items:
+        article_path = ROOT / item.get("path", "")
+        if not article_path.is_file():
+            continue
+        topic_key = normalize_subject(item.get("topic") or item.get("title", ""))
+        canonical_item = latest_by_topic.get(topic_key, item)
+        canonical_url = site_url + "/" + canonical_item["path"]
+        canonical_tag = f'<link rel="canonical" href="{html.escape(canonical_url, quote=True)}">'
+        article_html = article_path.read_text(encoding="utf-8")
+
+        canonical_pattern = re.compile(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>', re.IGNORECASE)
+        if canonical_pattern.search(article_html):
+            article_html = canonical_pattern.sub(lambda _match: canonical_tag, article_html, count=1)
+        else:
+            article_html, inserted = re.subn(r"</head>", canonical_tag + "</head>", article_html, count=1, flags=re.IGNORECASE)
+            if not inserted:
+                raise SystemExit(f"Cannot add canonical link: missing </head> in {item['path']}")
+
+        business_cta = (
+            '<div class="action"><strong>For business teams</strong>'
+            'Want a practical session for your staff? '
+            '<a href="/services/business-security-awareness.html">Explore RHP\'s 90-minute online workshop</a> '
+            'or use the <a href="/small-business-cybersecurity-checklist.html">free small-business checklist</a>.</div>'
+        )
+        if 'class="action"><strong>For business teams</strong>' not in article_html:
+            article_html = article_html.replace(
+                '</div><p class="note">',
+                '</div>' + business_cta + '<p class="note">',
+                1
+            )
+        article_path.write_text(article_html, encoding="utf-8")
 
     urls = {
         "/",
         "/privacy.html",
         "/terms.html",
         "/posts/",
+        "/agency-partnerships.html",
+        "/work-with-us.html",
+        "/small-business-cybersecurity-checklist.html",
     }
 
-    # Include service pages so future publishing runs do not remove them.
     services_dir = ROOT / "services"
     if services_dir.exists():
         for path in services_dir.rglob("*.html"):
             if path.is_file():
                 urls.add("/" + path.relative_to(ROOT).as_posix())
 
-    # Include published article pages, but not the posts index.
-    if POSTS.exists():
-        for path in POSTS.rglob("*.html"):
-            if path.is_file() and path.name.lower() != "index.html":
-                urls.add("/" + path.relative_to(ROOT).as_posix())
+    for item in latest_by_topic.values():
+        urls.add("/" + item["path"])
 
     entries = "\n".join(
         "  <url>\n"
@@ -221,14 +275,12 @@ def write_sitemap():
         "  </url>"
         for path in sorted(urls)
     )
-
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"{entries}\n"
         "</urlset>\n"
     )
-
     sitemap_path.write_text(sitemap, encoding="utf-8")
 
 def main():
