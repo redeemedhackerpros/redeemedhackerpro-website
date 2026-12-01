@@ -189,7 +189,7 @@ def main() -> None:
 
     hub_html = (ROOT / "posts" / "index.html").read_text(encoding="utf-8")
     hub_article_paths = set(re.findall(
-        r'href="(/posts/[^"]+\\.html)"',
+        r'href="(/posts/[^"]+\.html)"',
         hub_html,
     ))
     expected_hub_paths = {"/" + path for path in canonical_paths}
