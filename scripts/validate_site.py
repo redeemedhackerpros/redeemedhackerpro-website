@@ -204,15 +204,15 @@ def main() -> None:
             continue
 
         page_html = target.read_text(encoding="utf-8")
-        link_tags = re.findall(r"<link\\b[^>]*>", page_html, flags=re.IGNORECASE)
+        link_tags = re.findall(r"<link\b[^>]*>", page_html, flags=re.IGNORECASE)
         canonical_tags = [
             tag for tag in link_tags
-            if re.search(r"\\brel=[\"']canonical[\"']", tag, flags=re.IGNORECASE)
+            if re.search(r"""\brel=["']canonical["']""", tag, flags=re.IGNORECASE)
         ]
         if len(canonical_tags) != 1:
             fail(f"sitemap page must have exactly one canonical link: {path}")
         canonical_href_match = re.search(
-            r"\\bhref=[\"']([^\"']+)[\"']",
+            r"""\bhref=["']([^"']+)["']""",
             canonical_tags[0],
             flags=re.IGNORECASE,
         )
@@ -221,15 +221,15 @@ def main() -> None:
             found = canonical_href_match.group(1) if canonical_href_match else "(missing href)"
             fail(f"sitemap page canonical must be {expected_page_url!r}, found {found!r}")
 
-        meta_tags = re.findall(r"<meta\\b[^>]*>", page_html, flags=re.IGNORECASE)
+        meta_tags = re.findall(r"<meta\b[^>]*>", page_html, flags=re.IGNORECASE)
         description_tags = [
             tag for tag in meta_tags
-            if re.search(r"\\bname=[\"']description[\"']", tag, flags=re.IGNORECASE)
+            if re.search(r"""\bname=["']description["']""", tag, flags=re.IGNORECASE)
         ]
         if len(description_tags) != 1:
             fail(f"sitemap page must have exactly one meta description: {path}")
         description_match = re.search(
-            r"\\bcontent=[\"']([^\"']*)[\"']",
+            r"""\bcontent=["']([^"']*)["']""",
             description_tags[0],
             flags=re.IGNORECASE,
         )
@@ -237,7 +237,7 @@ def main() -> None:
             fail(f"sitemap page has an empty meta description: {path}")
 
         title_tags = re.findall(
-            r"<title\\b[^>]*>([\\s\\S]*?)</title>",
+            r"<title\b[^>]*>([\s\S]*?)</title>",
             page_html,
             flags=re.IGNORECASE,
         )
@@ -255,19 +255,19 @@ def main() -> None:
             )
             if any(re.search(pattern, page_html, flags=re.IGNORECASE) for pattern in placeholder_patterns):
                 fail(f"legal page still contains unfinished template text: {path}")
-            if re.search(r'href=["\\']index\\.html(?:[?#][^"\\']*)?["\\']', page_html, flags=re.IGNORECASE):
+            if re.search(r"""href=["']index\.html(?:[?#][^"']*)?["']""", page_html, flags=re.IGNORECASE):
                 fail(f"legal page must link to the canonical site root instead of index.html: {path}")
 
         # Internal links from preferred sitemap pages should not direct visitors
         # back to older article variants that canonicalize to a different URL.
-        for href in re.findall(r'\\bhref=["\\']([^"\\']+)["\\']', page_html, flags=re.IGNORECASE):
+        for href in re.findall(r"""\bhref=["']([^"']+)["']""", page_html, flags=re.IGNORECASE):
             parsed_href = urlparse(href)
             if parsed_href.netloc.lower() not in ("", DOMAIN):
                 continue
             linked_path = parsed_href.path.lstrip("/")
             if linked_path in manifest_paths and linked_path not in canonical_paths:
                 fail(
-                    f"sitemap page links to a non-canonical legacy article: "
+                    f" sitemap page links to a non-canonical legacy article: "
                     f"{path} -> /{linked_path}"
                 )
 
