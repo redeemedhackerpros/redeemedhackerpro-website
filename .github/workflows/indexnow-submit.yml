@@ -91,9 +91,15 @@ jobs:
 
           try:
               with urllib.request.urlopen(request, timeout=45) as response:
-                  print(f"IndexNow accepted {len(urls)} sitemap URLs (HTTP {response.status}).")
-                  if response.status != 200:
+                  if response.status not in (200, 202):
                       raise SystemExit(f"Unexpected IndexNow response: HTTP {response.status}")
+                  if response.status == 202:
+                      print(
+                          f"IndexNow accepted {len(urls)} sitemap URLs (HTTP 202); "
+                          "key validation is pending."
+                      )
+                  else:
+                      print(f"IndexNow accepted {len(urls)} sitemap URLs (HTTP 200).")
           except urllib.error.HTTPError as error:
               detail = error.read().decode("utf-8", errors="replace")
               raise SystemExit(f"IndexNow rejected the submission (HTTP {error.code}): {detail}")
