@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlparse
 import xml.etree.ElementTree as ET
+from content_dedup import normalize_subject
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "redeemedhackerpro.com"
@@ -120,6 +121,32 @@ def main() -> None:
     if len(locations) > 50_000:
         fail("sitemap exceeds the standard 50,000 URL limit")
 
+    latest_by_topic: dict[str, dict] = {}
+    for item in items:
+        topic_key = normalize_subject(item.get("topic") or item.get("title", ""))
+        if not topic_key:
+            continue
+        previous = latest_by_topic.get(topic_key)
+        if previous is None or item.get("date", "") >= previous.get("date", ""):
+            latest_by_topic[topic_key] = item
+
+    canonical_paths = {item["path"] for item in latest_by_topic.values()}
+    for item in items:
+        topic_key = normalize_subject(item.get("topic") or item.get("title", ""))
+        expected_path = latest_by_topic[topic_key]["path"]
+        expected_url = f"https://{DOMAIN}/{expected_path}"
+        article_html = (ROOT / item["path"]).read_text(encoding="utf-8")
+        canonical_tags = re.findall(
+            r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>',
+            article_html,
+            flags=re.IGNORECASE,
+        )
+        if len(canonical_tags) != 1:
+            fail(f"article must have exactly one canonical link: {item['path']}")
+        href_match = re.search(r'\bhref=["\']([^"\']+)["\']', canonical_tags[0], flags=re.IGNORECASE)
+        if not href_match or href_match.group(1) != expected_url:
+            fail(f"article canonical URL does not match newest topic version: {item['path']}")
+
     sitemap_paths: set[str] = set()
     for entry in locations:
         if entry.text is None:
@@ -139,13 +166,19 @@ def main() -> None:
         if not target.is_file():
             fail(f"sitemap URL points to a missing site file: {entry.text!r}")
 
-    missing_from_sitemap = sorted(
-        path for path in manifest_paths
-        if "/" + path not in sitemap_paths
-    )
-    if missing_from_sitemap:
-        fail("published articles are missing from sitemap.xml: "
-             + ", ".join(missing_from_sitemap[:10]))
+    expected_canonical_urls = {"/" + path for path in canonical_paths}
+    listed_article_urls = {
+        path for path in sitemap_paths
+        if path.startswith("/posts/") and path != "/posts/"
+    }
+    missing_canonical = sorted(expected_canonical_urls - listed_article_urls)
+    extra_noncanonical = sorted(listed_article_urls - expected_canonical_urls)
+    if missing_canonical:
+        fail("canonical articles are missing from sitemap.xml: "
+             + ", ".join(missing_canonical[:10]))
+    if extra_noncanonical:
+        fail("non-canonical article versions remain in sitemap.xml: "
+             + ", ".join(extra_noncanonical[:10]))
 
     required_sitemap_paths = {
         "/",
