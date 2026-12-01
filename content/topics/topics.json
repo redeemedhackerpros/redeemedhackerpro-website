@@ -344,7 +344,7 @@
     "tip": "Using a dedicated administrator account for sensitive changes reduces the amount of time high-privilege access is exposed during ordinary work.",
     "action": "Use standard accounts for daily activity and reserve admin access for approved tasks.",
     "subject_group": "separate-routine-and-administrator-accounts",
-    "detail": "An administrator account can make high-impact changes, such as adding users, changing security settings or accessing sensitive data. Using that account for ordinary browsing and email exposes privileged access more often than necessary. A separate standard account for routine work and a controlled administrator account for approved changes can reduce the opportunities for accidental or unauthorised changes.",
+    "detail": "An administrator account can make high-impact changes, such as adding users, changing security settings or accessing sensitive data. Using that account for ordinary browsing and email exposes privileged access more often than necessary. A separate standard account for routine work and a controlled administrator account for approved changes can reduce the opportunities for accidental or unauthorised changes. This arrangement also makes it easier to review and attribute administrative changes.",
     "steps": [
       "Use a standard account for email, browsing and everyday tasks.",
       "Keep administrator credentials unique and protected with MFA.",
@@ -359,7 +359,7 @@
     "tip": "An email administrator account can reset access to many other services, so its compromise may affect the whole organization.",
     "action": "Use strong unique credentials, phishing-resistant MFA, and limited administrator access.",
     "subject_group": "protect-your-business-email-administrator",
-    "detail": "A business email administrator can often create mailboxes, reset access, change security settings and influence how messages are routed. If that account is compromised, an attacker may be able to impersonate the organisation or reach other services through password resets. Protecting the administrator account separately from everyday email is therefore important for the whole organisation.",
+    "detail": "A business email administrator can often create mailboxes, reset access, change security settings and influence how messages are routed. If that account is compromised, an attacker may be able to impersonate the organisation or reach other services through password resets. Protecting the administrator account separately from everyday email is therefore important for the whole organisation. Use provider-specific alerts and review changes to forwarding, delegation and recovery settings.",
     "steps": [
       "Use a dedicated administrator account that is not used for routine email.",
       "Protect it with a unique password and phishing-resistant MFA where supported.",
@@ -389,7 +389,7 @@
     "tip": "Former staff may retain access to shared mailboxes, cloud files, devices, and third-party services if offboarding is incomplete.",
     "action": "Use an offboarding checklist to disable accounts and review active sessions.",
     "subject_group": "revoke-access-when-staff-leave",
-    "detail": "When a staff member leaves or changes role, their access may remain active across email, shared files, devices, cloud services and third-party applications. Offboarding should cover more than disabling one login. Review active sessions, delegated access, API keys, recovery methods and ownership of business data, following the organisation's retention and employment processes.",
+    "detail": "When a staff member leaves or changes role, their access may remain active across email, shared files, devices, cloud services and third-party applications. Offboarding should cover more than disabling one login. Review active sessions, delegated access, API keys, recovery methods and ownership of business data, following the organisation's retention and employment processes. The review should include external vendors, contractors, shared credentials and temporary project accounts.",
     "steps": [
       "Disable or adjust the person's accounts at the agreed time.",
       "Revoke active sessions, tokens, app connections and keys that are no longer needed.",
@@ -404,7 +404,7 @@
     "tip": "A backup that has never been restored may be incomplete, corrupted, or missing files needed to resume work.",
     "action": "Schedule a safe restore test and record what could not be recovered.",
     "subject_group": "test-a-backup-restoration",
-    "detail": "A backup job reporting success does not prove that the business can recover the files it needs. A backup may be incomplete, inaccessible, corrupted or missing recent changes. A planned restore test checks whether the process works and whether the right people know how to use it. Choose a non-sensitive test file first and follow the provider's official procedure.",
+    "detail": "A backup job reporting success does not prove that the business can recover the files it needs. A backup may be incomplete, inaccessible, corrupted or missing recent changes. A planned restore test checks whether the process works and whether the right people know how to use it. Choose a non-sensitive test file first and follow the provider's official procedure. Test a restoration on a cadence that reflects how much data the business can afford to lose.",
     "steps": [
       "Select a representative, non-sensitive file or folder for the test.",
       "Use the documented restore process from the backup service.",
@@ -419,7 +419,7 @@
     "tip": "A compromised support inbox can expose customer conversations and let an attacker impersonate your organization.",
     "action": "Enable MFA, restrict mailbox access, and review forwarding rules regularly.",
     "subject_group": "protect-your-customer-support-inbox",
-    "detail": "A customer-support mailbox may contain names, order details, account discussions and internal business information. If an attacker gains access, they may read private conversations, impersonate staff or set up forwarding rules to continue receiving messages. Protect the inbox as a business system, not just as an ordinary email address.",
+    "detail": "A customer-support mailbox may contain names, order details, account discussions and internal business information. If an attacker gains access, they may read private conversations, impersonate staff or set up forwarding rules to continue receiving messages. Protect the inbox as a business system, not just as an ordinary email address. This mailbox may also be a route for password resets and payment instructions.",
     "steps": [
       "Enable MFA and use unique credentials for every person with mailbox access.",
       "Limit delegates and shared-mailbox permissions to staff who need them.",
@@ -434,7 +434,7 @@
     "tip": "Control of a domain registrar account can allow an attacker to change website or email routing and impersonate a business.",
     "action": "Use MFA, unique credentials, and registrar security locks where available.",
     "subject_group": "secure-your-domain-registrar-account",
-    "detail": "The domain registrar account controls important settings for a website and may influence where web and email traffic is directed. If an attacker gains access, they may change DNS records, transfer the domain or disrupt services. Protect the registrar account with the same care as business email and other administrative systems.",
+    "detail": "The domain registrar account controls important settings for a website and may influence where web and email traffic is directed. If an attacker gains access, they may change DNS records, transfer the domain or disrupt services. Protect the registrar account with the same care as business email and other administrative systems. Review the account's recovery contacts and billing notifications as part of the same process.",
     "steps": [
       "Use a unique registrar password and MFA, preferably a phishing-resistant method where available.",
       "Enable domain or transfer locks offered by the registrar after reviewing their effect.",
@@ -449,7 +449,7 @@
     "tip": "Passkeys or hardware security keys can offer stronger protection against credential phishing than passwords and codes entered into a fake page.",
     "action": "Enable a supported phishing-resistant method for privileged accounts.",
     "subject_group": "use-phishing-resistant-mfa-for-administrators",
-    "detail": "Phishing-resistant authentication methods, such as passkeys or hardware security keys supported by a service, are designed to make it harder for a fake website to capture a reusable sign-in proof. They can offer stronger protection for privileged accounts than passwords and codes typed into a page. Support varies by provider, so follow the official setup and recovery guidance.",
+    "detail": "Phishing-resistant authentication methods, such as passkeys or hardware security keys supported by a service, are designed to make it harder for a fake website to capture a reusable sign-in proof. They can offer stronger protection for privileged accounts than passwords and codes typed into a page. Support varies by provider, so follow the official setup and recovery guidance. The method should be registered and maintained through provider-supported setup and recovery procedures.",
     "steps": [
       "Check which phishing-resistant methods the business service officially supports.",
       "Register the method on administrator accounts first and verify it works.",
@@ -479,7 +479,7 @@
     "tip": "People are more likely to report suspicious messages when they know which mailbox, button, or team is responsible for reviewing them.",
     "action": "Publish one verified reporting route and explain what evidence to include.",
     "subject_group": "create-a-clear-phishing-report-route",
-    "detail": "People are more likely to report suspicious messages when they know exactly which button, mailbox or team is responsible. A clear route helps an organisation receive the original context, triage the message and warn others without encouraging employees to investigate it themselves. The route should remain available if a person's primary email account is affected.",
+    "detail": "People are more likely to report suspicious messages when they know exactly which button, mailbox or team is responsible. A clear route helps an organisation receive the original context, triage the message and warn others without encouraging employees to investigate it themselves. The route should remain available if a person's primary email account is affected. The owner should acknowledge reports and explain how staff will receive urgent warnings.",
     "steps": [
       "Choose one approved reporting button, mailbox or help-desk route.",
       "Publish the route in onboarding material and keep it easy to find.",
@@ -494,7 +494,7 @@
     "tip": "Recovery codes can bypass a lost authenticator and may grant access to an account if someone else obtains them.",
     "action": "Store recovery codes in a protected offline location and never send them to support.",
     "subject_group": "keep-account-recovery-codes-private",
-    "detail": "Recovery codes may provide a way into an account when an authenticator or security key is unavailable. Anyone who obtains a valid recovery code may be able to bypass a normal sign-in step. Treat these codes as sensitive credentials, keep them in a protected place and follow the account provider's instructions for generating replacement codes after use.",
+    "detail": "Recovery codes may provide a way into an account when an authenticator or security key is unavailable. Anyone who obtains a valid recovery code may be able to bypass a normal sign-in step. Treat these codes as sensitive credentials, keep them in a protected place and follow the account provider's instructions for generating replacement codes after use. Treat them like passwords and avoid storing them in the same place as the protected account.",
     "steps": [
       "Generate recovery codes from the provider's official account-security settings.",
       "Store them in a protected location separate from the everyday sign-in device.",
@@ -509,7 +509,7 @@
     "tip": "A caller or message can imitate a real employee or service provider, including using a familiar name or logo.",
     "action": "End the unexpected conversation and contact the organization through a trusted number or website.",
     "subject_group": "verify-suspicious-support-requests-using-known-channels",
-    "detail": "A caller, email or chat message can imitate a real employee, bank, supplier or technology provider. The person may use a familiar name, logo or partial account information to sound convincing. Verification works best when you end the unexpected conversation and initiate a new one using a phone number, app or web address already recorded in trusted business information.",
+    "detail": "A caller, email or chat message can imitate a real employee, bank, supplier or technology provider. The person may use a familiar name, logo or partial account information to sound convincing. Verification works best when you end the unexpected conversation and initiate a new one using a phone number, app or web address already recorded in trusted business information. If the request concerns an account, start a new session with the service provider directly.",
     "steps": [
       "Do not share passwords, one-time codes, recovery phrases or remote-access details.",
       "End the unexpected conversation instead of using its link or phone number.",
@@ -524,7 +524,7 @@
     "tip": "A suspected compromised device may continue communicating with attackers or expose connected accounts if it remains in normal use.",
     "action": "Follow a prepared incident plan and get qualified help before reconnecting it.",
     "subject_group": "plan-how-to-isolate-a-compromised-device",
-    "detail": "A device suspected of compromise may expose accounts, files or other systems if it continues to be used normally. The safest response depends on the device, the business environment and the signs observed. Avoid improvising forensic steps, deleting files or resetting a device before the organisation's incident plan or qualified support has guided the response.",
+    "detail": "A device suspected of compromise may expose accounts, files or other systems if it continues to be used normally. The safest response depends on the device, the business environment and the signs observed. Avoid improvising forensic steps, deleting files or resetting a device before the organisation's incident plan or qualified support has guided the response. Staff should know that quick reporting matters more than trying to clean up the device themselves.",
     "steps": [
       "Stop using the device for sensitive activity and report the concern promptly.",
       "Follow the organisation's incident plan or support team's instructions about network disconnection.",
