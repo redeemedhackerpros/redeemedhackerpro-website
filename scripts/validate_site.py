@@ -197,6 +197,7 @@ def main() -> None:
         "/services/wallet-security.html",
         "/services/scam-awareness.html",
         "/services/security-training.html",
+        "/workshop-overview.html",
     }
     missing_required = sorted(required_sitemap_paths - sitemap_paths)
     if missing_required:
