@@ -195,6 +195,82 @@ def main() -> None:
         if not target.is_file():
             fail(f"sitemap URL points to a missing site file: {entry.text!r}")
 
+    # Every HTML page advertised in the sitemap must have its own canonical URL,
+    # a useful description, and a title. This includes legal and utility pages,
+    # not only the learning articles.
+    for path in sorted(sitemap_paths):
+        target = site_file_for_url_path(path)
+        if target.suffix.lower() != ".html":
+            continue
+
+        page_html = target.read_text(encoding="utf-8")
+        link_tags = re.findall(r"<link\b[^>]*>", page_html, flags=re.IGNORECASE)
+        canonical_tags = [
+            tag for tag in link_tags
+            if re.search(r"""\brel=["']canonical["']""", tag, flags=re.IGNORECASE)
+        ]
+        if len(canonical_tags) != 1:
+            fail(f"sitemap page must have exactly one canonical link: {path}")
+        canonical_href_match = re.search(
+            r"""\bhref=["']([^"']+)["']""",
+            canonical_tags[0],
+            flags=re.IGNORECASE,
+        )
+        expected_page_url = f"https://{DOMAIN}{path}"
+        if not canonical_href_match or canonical_href_match.group(1) != expected_page_url:
+            found = canonical_href_match.group(1) if canonical_href_match else "(missing href)"
+            fail(f"sitemap page canonical must be {expected_page_url!r}, found {found!r}")
+
+        meta_tags = re.findall(r"<meta\b[^>]*>", page_html, flags=re.IGNORECASE)
+        description_tags = [
+            tag for tag in meta_tags
+            if re.search(r"""\bname=["']description["']""", tag, flags=re.IGNORECASE)
+        ]
+        if len(description_tags) != 1:
+            fail(f"sitemap page must have exactly one meta description: {path}")
+        description_match = re.search(
+            r"""\bcontent=["']([^"']*)["']""",
+            description_tags[0],
+            flags=re.IGNORECASE,
+        )
+        if not description_match or not description_match.group(1).strip():
+            fail(f"sitemap page has an empty meta description: {path}")
+
+        title_tags = re.findall(
+            r"<title\b[^>]*>([\s\S]*?)</title>",
+            page_html,
+            flags=re.IGNORECASE,
+        )
+        if len(title_tags) != 1 or not re.sub(r"<[^>]+>", "", title_tags[0]).strip():
+            fail(f"sitemap page must have exactly one non-empty title: {path}")
+
+        # Do not let an unfinished legal template become an indexable sitemap page.
+        if path in {"/privacy.html", "/terms.html"}:
+            placeholder_patterns = (
+                r"starter template",
+                r"add the date",
+                r"customize this section",
+                r"describe accurately",
+                r"list any analytics",
+            )
+            if any(re.search(pattern, page_html, flags=re.IGNORECASE) for pattern in placeholder_patterns):
+                fail(f"legal page still contains unfinished template text: {path}")
+            if re.search(r"""href=["']index\.html(?:[?#][^"']*)?["']""", page_html, flags=re.IGNORECASE):
+                fail(f"legal page must link to the canonical site root instead of index.html: {path}")
+
+        # Internal links from preferred sitemap pages should not direct visitors
+        # back to older article variants that canonicalize to a different URL.
+        for href in re.findall(r"""\bhref=["']([^"']+)["']""", page_html, flags=re.IGNORECASE):
+            parsed_href = urlparse(href)
+            if parsed_href.netloc.lower() not in ("", DOMAIN):
+                continue
+            linked_path = parsed_href.path.lstrip("/")
+            if linked_path in manifest_paths and linked_path not in canonical_paths:
+                fail(
+                    f" sitemap page links to a non-canonical legacy article: "
+                    f"{path} -> /{linked_path}"
+                )
+
     expected_canonical_urls = {"/" + path for path in canonical_paths}
     listed_article_urls = {
         path for path in sitemap_paths
