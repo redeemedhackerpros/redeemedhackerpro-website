@@ -136,6 +136,28 @@ def main() -> None:
         expected_path = latest_by_topic[topic_key]["path"]
         expected_url = f"https://{DOMAIN}/{expected_path}"
         article_html = (ROOT / item["path"]).read_text(encoding="utf-8")
+        if item["path"] in canonical_paths:
+            article_match = re.search(
+                r"<article\b[\s\S]*?</article>",
+                article_html,
+                flags=re.IGNORECASE,
+            )
+            if not article_match:
+                fail(f"canonical article has no article content container: {item['path']}")
+            article_text = re.sub(
+                r"<(script|style)\b[\s\S]*?</\1>",
+                " ",
+                article_match.group(0),
+                flags=re.IGNORECASE,
+            )
+            article_text = re.sub(r"<[^>]+>", " ", article_text)
+            article_text = re.sub(r"&(?:[a-zA-Z]+|#\d+);", " ", article_text)
+            article_word_count = len(article_text.split())
+            if article_word_count < 150:
+                fail(
+                    f"canonical article is too short ({article_word_count} words): "
+                    f"{item['path']}"
+                )
         canonical_tags = re.findall(
             r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>',
             article_html,

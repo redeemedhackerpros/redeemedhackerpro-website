@@ -193,160 +193,345 @@
     "category": "Crypto Transaction Education",
     "tip": "A transaction hash identifies a transaction on a particular blockchain; it is not a password and does not prove who controls an address.",
     "action": "Use the official explorer for the relevant network and compare the transaction details.",
-    "subject_group": "read-a-transaction-hash-on-the-correct-chain"
+    "subject_group": "read-a-transaction-hash-on-the-correct-chain",
+    "detail": "A transaction hash, sometimes called a transaction ID, is a public identifier for a transaction on a particular blockchain. It can help someone inspect the transaction's recorded status, sending address, receiving address, amount and time. It does not by itself prove who controls an address, why a transfer was made or whether a recipient platform has credited an account. The network matters: a hash should be checked with an explorer that supports the chain where the transaction was submitted.",
+    "steps": [
+      "Confirm which blockchain network was used before opening an explorer.",
+      "Use a trusted explorer for that exact network, reached independently.",
+      "Compare the transaction hash and review its recorded status and details.",
+      "Treat public address activity as evidence of transactions, not personal identity."
+    ],
+    "team_note": "When reviewing a transaction for a customer or colleague, separate observable on-chain facts from assumptions. Do not request wallet passwords, seed phrases or private keys."
   },
   {
     "topic": "Understand transaction confirmations",
     "category": "Crypto Transaction Education",
     "tip": "A confirmed on-chain transaction does not always mean an exchange or service has credited the receiving account; each platform may have its own processing rules.",
     "action": "Check the recipient platform's official deposit status and confirmation requirements.",
-    "subject_group": "understand-transaction-confirmations"
+    "subject_group": "understand-transaction-confirmations",
+    "detail": "A transaction may be visible on a blockchain before a receiving platform considers it ready to credit an account. Platforms can set their own confirmation thresholds, risk checks and processing steps, and these requirements can vary by asset and network. A transaction that appears in an explorer therefore does not automatically mean the recipient's exchange or wallet service has completed its internal processing. Use the recipient's official deposit status as well as the relevant network record.",
+    "steps": [
+      "Confirm the asset and network used for the transfer.",
+      "Check the transaction on an explorer for that network.",
+      "Read the receiving platform's official confirmation and deposit requirements.",
+      "Contact official support with the transaction hash if the status remains unclear."
+    ],
+    "team_note": "Keep the transaction hash, amount, asset, network and approximate time together when raising a support query. Never send recovery phrases or private keys as proof of payment."
   },
   {
     "topic": "Treat wallet recovery promises with caution",
     "category": "Crypto Scam Awareness",
     "tip": "No outside agent can guarantee recovery of stolen cryptocurrency, reverse a confirmed blockchain transfer, or safely restore access by asking for your seed phrase.",
     "action": "Verify recovery advice with the wallet provider and report suspicious offers through official channels.",
-    "subject_group": "treat-wallet-recovery-promises-with-caution"
+    "subject_group": "treat-wallet-recovery-promises-with-caution",
+    "detail": "A person who claims they can guarantee the return of stolen cryptocurrency or reverse a confirmed blockchain transfer may be using a recovery scam. Such approaches often follow an earlier loss and may demand an advance fee, wallet access, remote access or a seed phrase. A public transaction record can help document what happened, but it does not give an outside agent the ability to reverse a transfer or guarantee a recovery outcome.",
+    "steps": [
+      "Do not pay an unsolicited fee for a guaranteed recovery outcome.",
+      "Never share a seed phrase, private key or one-time code.",
+      "Preserve messages, payment requests, transaction hashes and timestamps.",
+      "Contact the wallet or exchange provider through its official support route."
+    ],
+    "team_note": "If a colleague or customer reports a loss, respond without blame and direct them to verified provider and official reporting channels. Do not refer them to unknown recovery agents."
   },
   {
     "topic": "Ignore direct-message wallet support",
     "category": "Crypto Scam Awareness",
     "tip": "Unexpected messages claiming to be wallet or exchange support are a common impersonation tactic, especially after someone discusses a problem publicly.",
     "action": "Start support conversations from the provider's official website or app.",
-    "subject_group": "ignore-direct-message-wallet-support"
+    "subject_group": "ignore-direct-message-wallet-support",
+    "detail": "Scammers may monitor public posts about wallet problems and send a direct message pretending to be support staff. They can copy profile pictures, names and logos, then ask the recipient to click a link, install remote-access software or enter a recovery phrase. A message arriving quickly after a public complaint does not make the sender genuine. Support conversations should be started from the wallet or exchange provider's official website or app.",
+    "steps": [
+      "Do not continue an unexpected support conversation in direct messages.",
+      "Do not click its links or install software at the sender's request.",
+      "Open the provider's official website or app independently.",
+      "Report and block the impersonating account using the platform's tools."
+    ],
+    "team_note": "Tell staff where to find official vendor support contacts. A support agent should never need a wallet seed phrase or private key to explain a transaction."
   },
   {
     "topic": "Verify a wallet app before installing",
     "category": "Crypto & Wallet Safety",
     "tip": "Lookalike wallet apps and sponsored search results can imitate legitimate products and collect recovery phrases or login details.",
     "action": "Follow the wallet maker's official download instructions and check the publisher.",
-    "subject_group": "verify-a-wallet-app-before-installing"
+    "subject_group": "verify-a-wallet-app-before-installing",
+    "detail": "A lookalike mobile or desktop wallet can imitate a genuine product and collect login details or recovery phrases. Search advertisements, copied branding and similar app names are not sufficient proof that an app is authentic. Check the wallet maker's official download instructions and compare the publisher information in the app store. If an app asks you to disclose a seed phrase to a person, website or support agent, stop.",
+    "steps": [
+      "Find the wallet provider's official website using a trusted source.",
+      "Follow its own download link to the relevant app store or installer.",
+      "Check the publisher name and app details before installing.",
+      "Never enter an existing recovery phrase into an unverified app or website."
+    ],
+    "team_note": "For business use, approve wallet software through a documented process and keep installation sources consistent. Do not install wallet tools from links sent by unknown contacts."
   },
   {
     "topic": "Check the destination on your hardware wallet",
     "category": "Crypto & Wallet Safety",
     "tip": "A hardware wallet can display transaction details separately from your computer, helping you notice an address or amount that changed on screen.",
     "action": "Read the address and amount on the device display before confirming.",
-    "subject_group": "check-the-destination-on-your-hardware-wallet"
+    "subject_group": "check-the-destination-on-your-hardware-wallet",
+    "detail": "A hardware wallet can show transaction information on a device display separate from the computer or phone preparing the transfer. This provides an opportunity to notice if the destination or amount shown on the device differs from what you intended. The device display is only useful if you read it carefully; quickly approving a transaction without checking the details removes that safeguard.",
+    "steps": [
+      "Prepare the transaction using the wallet's official software.",
+      "Read the destination address and amount on the hardware wallet display.",
+      "Compare them with the recipient details obtained through a trusted channel.",
+      "Cancel the transaction if any detail differs or is unclear."
+    ],
+    "team_note": "Keep the device and its recovery information under the owner's control. A hardware-wallet manufacturer or support agent should not ask you to reveal the recovery phrase."
   },
   {
     "topic": "Review connected wallet approvals carefully",
     "category": "Crypto & Wallet Safety",
     "tip": "Some token approvals allow a smart contract to move specified assets; old or unfamiliar approvals may create unnecessary exposure.",
     "action": "Review approvals with your wallet's trusted tools and understand the contract before changing them.",
-    "subject_group": "review-connected-wallet-approvals-carefully"
+    "subject_group": "review-connected-wallet-approvals-carefully",
+    "detail": "Some blockchain applications request token approvals that allow a smart contract to move a specified asset from a wallet. An approval may remain active after a user stops using the application. Reviewing approvals can help identify permissions that are no longer required, but changing them can affect legitimate services and may involve network fees. Use trusted tools and understand the contract and asset before signing a new transaction.",
+    "steps": [
+      "Open the wallet's official settings or a trusted approval-review tool.",
+      "Identify the network, token, contract and permission being displayed.",
+      "Check whether the application is still used and whether the approval is expected.",
+      "Revoke only permissions you understand and no longer need, after checking fees."
+    ],
+    "team_note": "Do not connect a wallet to a review site received in an unsolicited message. Verify tools independently and never sign a transaction you cannot explain."
   },
   {
     "topic": "Preserve evidence after a suspected crypto scam",
     "category": "Crypto Scam Awareness",
     "tip": "A clear record can help an exchange, platform, or official reporting body understand what happened and when.",
     "action": "Keep transaction hashes, timestamps, public addresses, messages, and receipts without sharing wallet secrets.",
-    "subject_group": "preserve-evidence-after-a-suspected-crypto-scam"
+    "subject_group": "preserve-evidence-after-a-suspected-crypto-scam",
+    "detail": "A clear record can help an exchange, platform or official reporting body understand what happened and when. Relevant records can include transaction hashes, public wallet addresses, timestamps, messages, emails, website addresses, receipts and support ticket numbers. These materials should be preserved in their original form where possible. A seed phrase, private key or wallet password is not evidence to share and should remain secret.",
+    "steps": [
+      "Save relevant messages, emails, receipts and platform URLs.",
+      "Record transaction hashes, public addresses, amounts, assets and networks.",
+      "Note the dates, times, contact names and support case references.",
+      "Store copies securely and share them only with verified providers or official channels."
+    ],
+    "team_note": "Do not publish private customer or employee records while asking for help online. Separate public blockchain identifiers from account secrets and confidential personal information."
   },
   {
     "topic": "Review exchange API key permissions",
     "category": "Crypto & Wallet Safety",
     "tip": "Exchange API keys may have trading, account, or withdrawal permissions, and unused keys can remain active longer than expected.",
     "action": "Remove unknown keys and limit any required key to the permissions it needs.",
-    "subject_group": "review-exchange-api-key-permissions"
+    "subject_group": "review-exchange-api-key-permissions",
+    "detail": "An exchange API key is a credential that allows software to interact with an account. Depending on the permissions selected, it may view information, place trades or perform other actions. A key that is no longer needed or has broader permissions than the connected tool requires can create avoidable exposure. Treat API keys as secrets, review them in the exchange's official settings and never paste them into public chats or code repositories.",
+    "steps": [
+      "List the API keys and the application or person responsible for each.",
+      "Remove keys that are unknown, unused or no longer required.",
+      "Limit active keys to the minimum permissions the tool needs.",
+      "Use IP restrictions and withdrawal restrictions where supported and appropriate."
+    ],
+    "team_note": "Document who approved each integration and how to revoke it. Never give an API key withdrawal permissions unless the service genuinely requires them and the risk has been separately assessed."
   },
   {
     "topic": "Use withdrawal address allowlists where supported",
     "category": "Crypto & Wallet Safety",
     "tip": "Some exchanges let account holders restrict withdrawals to previously approved addresses, which can add a useful control against unauthorized transfers.",
     "action": "Review the platform's official allowlist and withdrawal-delay options.",
-    "subject_group": "use-withdrawal-address-allowlists-where-supported"
+    "subject_group": "use-withdrawal-address-allowlists-where-supported",
+    "detail": "Some exchanges offer an address allowlist that restricts withdrawals to destinations approved in advance. This can add a useful control, but availability and behaviour differ by platform. An allowlist does not replace checking the address and network on every transfer, protecting the exchange account or understanding any waiting period and recovery process. Follow the exchange's official instructions and test the process before relying on it for an urgent payment.",
+    "steps": [
+      "Check whether the exchange offers an address allowlist for your account and asset.",
+      "Add a destination only after verifying it through a trusted channel.",
+      "Enable available account protections and notification settings.",
+      "Review the allowlist periodically and remove destinations that are no longer needed."
+    ],
+    "team_note": "For organisational accounts, use dual approval or a documented second-person review where the platform supports it. Record who approved a destination and when."
   },
   {
     "topic": "Separate routine and administrator accounts",
     "category": "Business Security",
     "tip": "Using a dedicated administrator account for sensitive changes reduces the amount of time high-privilege access is exposed during ordinary work.",
     "action": "Use standard accounts for daily activity and reserve admin access for approved tasks.",
-    "subject_group": "separate-routine-and-administrator-accounts"
+    "subject_group": "separate-routine-and-administrator-accounts",
+    "detail": "An administrator account can make high-impact changes, such as adding users, changing security settings or accessing sensitive data. Using that account for ordinary browsing and email exposes privileged access more often than necessary. A separate standard account for routine work and a controlled administrator account for approved changes can reduce the opportunities for accidental or unauthorised changes. This arrangement also makes it easier to review and attribute administrative changes.",
+    "steps": [
+      "Use a standard account for email, browsing and everyday tasks.",
+      "Keep administrator credentials unique and protected with MFA.",
+      "Use elevated access only when the task requires it and sign out afterward.",
+      "Review administrator membership when roles change or staff leave."
+    ],
+    "team_note": "Keep administrator access limited to named people and document the recovery route. Avoid shared admin passwords and keep a record of who made important changes."
   },
   {
     "topic": "Protect your business email administrator",
     "category": "Business Security",
     "tip": "An email administrator account can reset access to many other services, so its compromise may affect the whole organization.",
     "action": "Use strong unique credentials, phishing-resistant MFA, and limited administrator access.",
-    "subject_group": "protect-your-business-email-administrator"
+    "subject_group": "protect-your-business-email-administrator",
+    "detail": "A business email administrator can often create mailboxes, reset access, change security settings and influence how messages are routed. If that account is compromised, an attacker may be able to impersonate the organisation or reach other services through password resets. Protecting the administrator account separately from everyday email is therefore important for the whole organisation. Use provider-specific alerts and review changes to forwarding, delegation and recovery settings.",
+    "steps": [
+      "Use a dedicated administrator account that is not used for routine email.",
+      "Protect it with a unique password and phishing-resistant MFA where supported.",
+      "Limit administrator roles and review active sessions and recovery methods.",
+      "Turn on security alerts and review forwarding or mailbox rules for unexpected changes."
+    ],
+    "team_note": "Keep at least one verified recovery contact and a documented process for administrator handover. Do not share administrator credentials in chat or email."
   },
   {
     "topic": "Verify payment-detail changes independently",
     "category": "Business Security",
     "tip": "Fraudsters may impersonate suppliers or executives to request a change to bank or payment details using a convincing email or message.",
     "action": "Confirm the change through a previously verified phone number or contact.",
-    "subject_group": "verify-payment-detail-changes-independently"
+    "subject_group": "verify-payment-detail-changes-independently",
+    "detail": "Business email compromise and supplier impersonation scams may request a change to bank details, payment destinations or invoice instructions. A familiar name or existing email thread is not enough to authenticate the change, because accounts and conversations can be compromised. Use a contact method already recorded in trusted supplier records, not a phone number or link supplied in the new request.",
+    "steps": [
+      "Pause the payment or change request until it has been independently checked.",
+      "Call a previously verified supplier contact using the number already on file.",
+      "Use a second authorised person to review higher-risk changes where practical.",
+      "Record who verified the request, the method used and the approval."
+    ],
+    "team_note": "Create a consistent verification rule for all staff who process invoices or payments. Do not let urgency, seniority or a changed email signature bypass the agreed checks."
   },
   {
     "topic": "Revoke access when staff leave",
     "category": "Business Security",
     "tip": "Former staff may retain access to shared mailboxes, cloud files, devices, and third-party services if offboarding is incomplete.",
     "action": "Use an offboarding checklist to disable accounts and review active sessions.",
-    "subject_group": "revoke-access-when-staff-leave"
+    "subject_group": "revoke-access-when-staff-leave",
+    "detail": "When a staff member leaves or changes role, their access may remain active across email, shared files, devices, cloud services and third-party applications. Offboarding should cover more than disabling one login. Review active sessions, delegated access, API keys, recovery methods and ownership of business data, following the organisation's retention and employment processes. The review should include external vendors, contractors, shared credentials and temporary project accounts.",
+    "steps": [
+      "Disable or adjust the person's accounts at the agreed time.",
+      "Revoke active sessions, tokens, app connections and keys that are no longer needed.",
+      "Transfer ownership of business files, mailboxes and services to an approved person.",
+      "Recover company devices and review shared credentials or group membership."
+    ],
+    "team_note": "Use a documented offboarding checklist with an owner and completion record. Preserve business records according to the organisation's retention obligations rather than deleting them automatically."
   },
   {
     "topic": "Test a backup restoration",
     "category": "Data Protection",
     "tip": "A backup that has never been restored may be incomplete, corrupted, or missing files needed to resume work.",
     "action": "Schedule a safe restore test and record what could not be recovered.",
-    "subject_group": "test-a-backup-restoration"
+    "subject_group": "test-a-backup-restoration",
+    "detail": "A backup job reporting success does not prove that the business can recover the files it needs. A backup may be incomplete, inaccessible, corrupted or missing recent changes. A planned restore test checks whether the process works and whether the right people know how to use it. Choose a non-sensitive test file first and follow the provider's official procedure. Test a restoration on a cadence that reflects how much data the business can afford to lose.",
+    "steps": [
+      "Select a representative, non-sensitive file or folder for the test.",
+      "Use the documented restore process from the backup service.",
+      "Open the restored file and confirm that it is usable and sufficiently current.",
+      "Record the result, the time required and any missing steps or permissions."
+    ],
+    "team_note": "Test recovery at a cadence suitable for the business and its data. Store the procedure where staff can find it if the main file service is unavailable."
   },
   {
     "topic": "Protect your customer-support inbox",
     "category": "Business Security",
     "tip": "A compromised support inbox can expose customer conversations and let an attacker impersonate your organization.",
     "action": "Enable MFA, restrict mailbox access, and review forwarding rules regularly.",
-    "subject_group": "protect-your-customer-support-inbox"
+    "subject_group": "protect-your-customer-support-inbox",
+    "detail": "A customer-support mailbox may contain names, order details, account discussions and internal business information. If an attacker gains access, they may read private conversations, impersonate staff or set up forwarding rules to continue receiving messages. Protect the inbox as a business system, not just as an ordinary email address. This mailbox may also be a route for password resets and payment instructions.",
+    "steps": [
+      "Enable MFA and use unique credentials for every person with mailbox access.",
+      "Limit delegates and shared-mailbox permissions to staff who need them.",
+      "Review forwarding rules, filters, connected apps and active sessions.",
+      "Remove access when roles change and investigate unfamiliar sign-ins promptly."
+    ],
+    "team_note": "Use named staff accounts and controlled delegation instead of sharing one mailbox password. Agree how support staff report suspicious customer requests and unexpected changes."
   },
   {
     "topic": "Secure your domain registrar account",
     "category": "Business Security",
     "tip": "Control of a domain registrar account can allow an attacker to change website or email routing and impersonate a business.",
     "action": "Use MFA, unique credentials, and registrar security locks where available.",
-    "subject_group": "secure-your-domain-registrar-account"
+    "subject_group": "secure-your-domain-registrar-account",
+    "detail": "The domain registrar account controls important settings for a website and may influence where web and email traffic is directed. If an attacker gains access, they may change DNS records, transfer the domain or disrupt services. Protect the registrar account with the same care as business email and other administrative systems. Review the account's recovery contacts and billing notifications as part of the same process.",
+    "steps": [
+      "Use a unique registrar password and MFA, preferably a phishing-resistant method where available.",
+      "Enable domain or transfer locks offered by the registrar after reviewing their effect.",
+      "Limit account access to named people and review authorised users.",
+      "Turn on notifications for domain, contact and DNS changes and verify unexpected alerts."
+    ],
+    "team_note": "Keep registration and renewal contacts current and maintain a record of approved DNS changes. Never change nameservers or email records in response to an unexpected support message."
   },
   {
     "topic": "Use phishing-resistant MFA for administrators",
     "category": "Business Security",
     "tip": "Passkeys or hardware security keys can offer stronger protection against credential phishing than passwords and codes entered into a fake page.",
     "action": "Enable a supported phishing-resistant method for privileged accounts.",
-    "subject_group": "use-phishing-resistant-mfa-for-administrators"
+    "subject_group": "use-phishing-resistant-mfa-for-administrators",
+    "detail": "Phishing-resistant authentication methods, such as passkeys or hardware security keys supported by a service, are designed to make it harder for a fake website to capture a reusable sign-in proof. They can offer stronger protection for privileged accounts than passwords and codes typed into a page. Support varies by provider, so follow the official setup and recovery guidance. The method should be registered and maintained through provider-supported setup and recovery procedures.",
+    "steps": [
+      "Check which phishing-resistant methods the business service officially supports.",
+      "Register the method on administrator accounts first and verify it works.",
+      "Set up a secure backup method or recovery process before removing existing access.",
+      "Train administrators to reject unexpected prompts and report unusual sign-in activity."
+    ],
+    "team_note": "Keep security keys under the control of named administrators and document how access is recovered if a key is lost. Do not share passkeys or recovery codes."
   },
   {
     "topic": "Restrict access to shared customer files",
     "category": "Data Protection",
     "tip": "A shareable link set to public or anyone-with-the-link can expose customer information beyond the people who need it.",
     "action": "Use named recipients, least-privilege access, and link expiry where supported.",
-    "subject_group": "restrict-access-to-shared-customer-files"
+    "subject_group": "restrict-access-to-shared-customer-files",
+    "detail": "Customer files may be exposed when a sharing link is set to public or anyone-with-the-link, when recipients have edit rights they do not need, or when access remains after a project ends. The safest settings depend on the file and the approved service, but the basic rule is to share with the smallest appropriate audience and remove access when it is no longer needed.",
+    "steps": [
+      "Use named recipients or an approved group rather than public links for customer information.",
+      "Give view-only or limited permissions when editing is not required.",
+      "Set an expiry date where supported and appropriate for the work.",
+      "Review access after a project, supplier engagement or staff role change."
+    ],
+    "team_note": "Keep customer files in approved business storage and know who owns each shared folder. Avoid forwarding customer data to personal accounts to work around access controls."
   },
   {
     "topic": "Create a clear phishing report route",
     "category": "Business Security",
     "tip": "People are more likely to report suspicious messages when they know which mailbox, button, or team is responsible for reviewing them.",
     "action": "Publish one verified reporting route and explain what evidence to include.",
-    "subject_group": "create-a-clear-phishing-report-route"
+    "subject_group": "create-a-clear-phishing-report-route",
+    "detail": "People are more likely to report suspicious messages when they know exactly which button, mailbox or team is responsible. A clear route helps an organisation receive the original context, triage the message and warn others without encouraging employees to investigate it themselves. The route should remain available if a person's primary email account is affected. The owner should acknowledge reports and explain how staff will receive urgent warnings.",
+    "steps": [
+      "Choose one approved reporting button, mailbox or help-desk route.",
+      "Publish the route in onboarding material and keep it easy to find.",
+      "Explain what details to include and how to preserve the original message.",
+      "Assign an owner and backup person to review reports and share urgent warnings."
+    ],
+    "team_note": "Make reporting non-punitive. Tell staff to report quickly if they clicked a link, entered a password or approved a sign-in prompt, even if they are unsure what happened."
   },
   {
     "topic": "Keep account recovery codes private",
     "category": "Account Security",
     "tip": "Recovery codes can bypass a lost authenticator and may grant access to an account if someone else obtains them.",
     "action": "Store recovery codes in a protected offline location and never send them to support.",
-    "subject_group": "keep-account-recovery-codes-private"
+    "subject_group": "keep-account-recovery-codes-private",
+    "detail": "Recovery codes may provide a way into an account when an authenticator or security key is unavailable. Anyone who obtains a valid recovery code may be able to bypass a normal sign-in step. Treat these codes as sensitive credentials, keep them in a protected place and follow the account provider's instructions for generating replacement codes after use. Treat them like passwords and avoid storing them in the same place as the protected account.",
+    "steps": [
+      "Generate recovery codes from the provider's official account-security settings.",
+      "Store them in a protected location separate from the everyday sign-in device.",
+      "Do not send codes to a support agent, caller or person who contacts you unexpectedly.",
+      "Replace or regenerate codes after they are used or suspected to be exposed."
+    ],
+    "team_note": "Decide how staff can recover critical work accounts without sharing individual recovery codes with managers or colleagues. Use provider-supported delegated recovery where available."
   },
   {
     "topic": "Verify suspicious support requests using known channels",
     "category": "Scam Awareness",
     "tip": "A caller or message can imitate a real employee or service provider, including using a familiar name or logo.",
     "action": "End the unexpected conversation and contact the organization through a trusted number or website.",
-    "subject_group": "verify-suspicious-support-requests-using-known-channels"
+    "subject_group": "verify-suspicious-support-requests-using-known-channels",
+    "detail": "A caller, email or chat message can imitate a real employee, bank, supplier or technology provider. The person may use a familiar name, logo or partial account information to sound convincing. Verification works best when you end the unexpected conversation and initiate a new one using a phone number, app or web address already recorded in trusted business information. If the request concerns an account, start a new session with the service provider directly.",
+    "steps": [
+      "Do not share passwords, one-time codes, recovery phrases or remote-access details.",
+      "End the unexpected conversation instead of using its link or phone number.",
+      "Contact the organisation through its official app, saved number or known website.",
+      "Record and report the request if it involved payments, account access or customer data."
+    ],
+    "team_note": "Teach employees to verify unusual requests independently, even when they appear to come from a senior colleague. A second check should be normal practice, not a sign of distrust."
   },
   {
     "topic": "Plan how to isolate a compromised device",
     "category": "Incident Readiness",
     "tip": "A suspected compromised device may continue communicating with attackers or expose connected accounts if it remains in normal use.",
     "action": "Follow a prepared incident plan and get qualified help before reconnecting it.",
-    "subject_group": "plan-how-to-isolate-a-compromised-device"
+    "subject_group": "plan-how-to-isolate-a-compromised-device",
+    "detail": "A device suspected of compromise may expose accounts, files or other systems if it continues to be used normally. The safest response depends on the device, the business environment and the signs observed. Avoid improvising forensic steps, deleting files or resetting a device before the organisation's incident plan or qualified support has guided the response. Staff should know that quick reporting matters more than trying to clean up the device themselves.",
+    "steps": [
+      "Stop using the device for sensitive activity and report the concern promptly.",
+      "Follow the organisation's incident plan or support team's instructions about network disconnection.",
+      "Do not wipe, reset or run unfamiliar cleanup tools before evidence needs are considered.",
+      "Use a different trusted device to change affected account credentials if instructed.",
+      "Record the time, symptoms and actions taken without sharing confidential data publicly."
+    ],
+    "team_note": "Identify who can authorise isolation and who provides technical support. Keep a contact route available if a suspected compromised device is the employee's only way to reach the team."
   }
 ]
