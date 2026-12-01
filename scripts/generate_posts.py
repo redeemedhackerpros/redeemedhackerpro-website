@@ -63,8 +63,8 @@ def write_index(items):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Short cybersecurity awareness tips from Redeemed Hacker Pro.">
-<title>Cybersecurity Short Posts | Redeemed Hacker Pro</title>
+<meta name="description" content="Practical cybersecurity guidance for small businesses and digital teams, with actionable tips, trusted resources and a free business checklist.">
+<title>Small-Business Cybersecurity Guides and Tips | Redeemed Hacker Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -176,8 +176,8 @@ footer {{
 </header>
 <main>
   <div class="eyebrow">Learn · Protect · Stay aware</div>
-  <h1>Cybersecurity Short Posts</h1>
-  <p class="intro">Practical cybersecurity awareness tips to help you stay safer online.</p>
+  <h1>Cybersecurity guides and practical tips</h1>
+  <p class="intro">Clear, practical guidance for small businesses, digital teams and anyone responsible for protecting everyday business accounts and information.</p>
   <section class="panel featured-cta" aria-label="Business cybersecurity workshop">
     <div class="eyebrow">FOR SMALL BUSINESSES AND DIGITAL TEAMS</div>
     <h2>Turn good security advice into safer team habits.</h2>
@@ -185,7 +185,9 @@ footer {{
     <div class="cta-links">
       <a href="/services/business-security-awareness.html">Explore the 90-minute workshop</a>
       <a href="mailto:support@redeemedhackerpro.com?subject=Request%20a%20business%20workshop%20proposal">Request a proposal by email</a>
+      <a href="/small-business-cybersecurity-guide.html">Read the small-business cybersecurity guide</a>
       <a href="/small-business-cybersecurity-checklist.html">Get the free checklist</a>
+      <a href="/workshop-overview.html">View the workshop overview</a>
     </div>
   </section>
   <section class="panel">
@@ -258,6 +260,7 @@ def write_sitemap():
         "/agency-partnerships.html",
         "/work-with-us.html",
         "/small-business-cybersecurity-checklist.html",
+        "/small-business-cybersecurity-guide.html",
         "/workshop-overview.html",
     }
 

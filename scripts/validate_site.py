@@ -47,7 +47,7 @@ def site_file_for_url_path(path: str) -> Path:
 
 def main() -> None:
     for required in (SITEMAP, MANIFEST, ROBOTS, CNAME, ROOT / "index.html",
-                     ROOT / "posts" / "index.html", ROOT / "privacy.html",
+                     ROOT / "posts" / "index.html", ROOT / "small-business-cybersecurity-guide.html", ROOT / "privacy.html",
                      ROOT / "terms.html", ROOT / "services" / "business-security-awareness.html", ROOT / "docs" / "SMALL-TEAM-CYBERSECURITY-AWARENESS-WORKSHOP.md", ROOT / "docs" / "CLIENT-PROPOSAL-AND-DELIVERY-TEMPLATE.md", ROOT / "docs" / "CLIENT-ONBOARDING-AND-QUALITY-CHECKLIST.md"):
         if not required.is_file():
             fail(f"required site file is missing: {required.relative_to(ROOT)}")
@@ -187,6 +187,18 @@ def main() -> None:
         fail("non-canonical article versions remain in sitemap.xml: "
              + ", ".join(extra_noncanonical[:10]))
 
+    hub_html = (ROOT / "posts" / "index.html").read_text(encoding="utf-8")
+    hub_article_paths = set(re.findall(
+        r'href="(/posts/[^"]+\.html)"',
+        hub_html,
+    ))
+    expected_hub_paths = {"/" + path for path in canonical_paths}
+    if hub_article_paths != expected_hub_paths:
+        stale_hub_paths = sorted(hub_article_paths - expected_hub_paths)
+        missing_hub_paths = sorted(expected_hub_paths - hub_article_paths)
+        fail("learning hub article links must match the canonical topic set; "
+             f"stale={stale_hub_paths[:5]}, missing={missing_hub_paths[:5]}")
+
     required_sitemap_paths = {
         "/",
         "/posts/",
@@ -198,6 +210,7 @@ def main() -> None:
         "/services/scam-awareness.html",
         "/services/security-training.html",
         "/workshop-overview.html",
+        "/small-business-cybersecurity-guide.html",
     }
     missing_required = sorted(required_sitemap_paths - sitemap_paths)
     if missing_required:
