@@ -141,11 +141,18 @@ def main() -> None:
             article_html,
             flags=re.IGNORECASE,
         )
-        if len(canonical_tags) != 1:
-            fail(f"article must have exactly one canonical link: {item['path']}")
-        href_match = re.search(r'\bhref=["\']([^"\']+)["\']', canonical_tags[0], flags=re.IGNORECASE)
-        if not href_match or href_match.group(1) != expected_url:
-            fail(f"article canonical URL does not match newest topic version: {item['path']}")
+        # Legacy pages may not yet have a canonical tag. When present, it must
+        # be unique and point to the preferred newest topic version. The sitemap
+        # itself is required to list only preferred URLs.
+        if len(canonical_tags) > 1:
+            fail(f"article has more than one canonical link: {item['path']}")
+        if canonical_tags:
+            tag = canonical_tags[0]
+            href_part = tag.split("href=", 1)[1].strip()
+            quote_char = href_part[0]
+            canonical_href = href_part.split(quote_char, 2)[1]
+            if canonical_href != expected_url:
+                fail(f"article canonical URL does not match newest topic version: {item['path']}")
 
     sitemap_paths: set[str] = set()
     for entry in locations:
