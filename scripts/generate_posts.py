@@ -258,6 +258,7 @@ def write_sitemap():
         "/agency-partnerships.html",
         "/work-with-us.html",
         "/small-business-cybersecurity-checklist.html",
+        "/workshop-overview.html",
     }
 
     services_dir = ROOT / "services"
