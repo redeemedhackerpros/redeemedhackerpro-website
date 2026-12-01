@@ -1,0 +1,99 @@
+name: Submit published URLs to IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**.html"
+      - "sitemap.xml"
+      - "robots.txt"
+      - "7de37fb9-dd9c-4a7b-b76c-cd81792f5939.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-url-submission
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.repository == 'redeemedhackerpros/redeemedhackerpro-website'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the published site source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Wait for the deployed IndexNow key
+        env:
+          INDEXNOW_KEY: 7de37fb9-dd9c-4a7b-b76c-cd81792f5939
+        run: |
+          key_url="https://redeemedhackerpro.com/${INDEXNOW_KEY}.txt"
+          for attempt in $(seq 1 30); do
+            published_key="$(curl --fail --silent --show-error "$key_url" 2>/dev/null || true)"
+            if [[ "$published_key" == "$INDEXNOW_KEY" ]]; then
+              echo "The live IndexNow key file is reachable and matches."
+              exit 0
+            fi
+            echo "Waiting for GitHub Pages deployment (attempt $attempt/30)..."
+            sleep 10
+          done
+          echo "::error::The live IndexNow key file was not verified; no URLs were submitted."
+          exit 1
+
+      - name: Submit the current sitemap to IndexNow
+        env:
+          INDEXNOW_KEY: 7de37fb9-dd9c-4a7b-b76c-cd81792f5939
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          host = "redeemedhackerpro.com"
+          key = os.environ["INDEXNOW_KEY"]
+          key_location = f"https://{host}/{key}.txt"
+          sitemap = ET.parse("sitemap.xml").getroot()
+          urls = [
+              node.text.strip()
+              for node in sitemap.iter()
+              if node.tag.endswith("loc") and node.text and node.text.strip()
+          ]
+
+          if not urls:
+              raise SystemExit("Sitemap contains no URLs; refusing empty submission.")
+
+          for url in urls:
+              parsed = urllib.parse.urlparse(url)
+              if parsed.scheme != "https" or parsed.netloc.lower() != host:
+                  raise SystemExit(f"Unexpected sitemap URL; refusing submission: {url}")
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_location,
+              "urlList": urls,
+          }
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=45) as response:
+                  print(f"IndexNow accepted {len(urls)} sitemap URLs (HTTP {response.status}).")
+                  if response.status != 200:
+                      raise SystemExit(f"Unexpected IndexNow response: HTTP {response.status}")
+          except urllib.error.HTTPError as error:
+              detail = error.read().decode("utf-8", errors="replace")
+              raise SystemExit(f"IndexNow rejected the submission (HTTP {error.code}): {detail}")
+          PY
