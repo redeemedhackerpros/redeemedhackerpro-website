@@ -19,7 +19,8 @@ In the GitHub repository, open **Settings → Secrets and variables → Actions*
 1. Add repository secret `AI_API_KEY` with an API key from your chosen AI provider.
 2. Optionally add repository variable `AI_BASE_URL`. It must be an OpenAI-compatible chat-completions API base URL. The default is `https://api.openai.com/v1`.
 3. Optionally add repository variable `AI_MODEL`. The default is `gpt-4o-mini`; choose a model enabled for your provider account.
-4. Open **Actions → Discord - Generate Daily Content Drafts → Run workflow** to test. The workflow also runs daily at 00:00 UTC.
+4. In **Settings → Actions → General**, enable **Allow GitHub Actions to create and approve pull requests** if it is not already enabled; the workflow uses a narrowly scoped `GITHUB_TOKEN` to open/update the draft-review PR.
+5. Open **Actions → Discord - Generate Daily Content Drafts → Run workflow** to test. The workflow also runs daily at 00:00 UTC. If `AI_API_KEY` is absent, the workflow safely skips generation with a warning.
 
 The API key is read only by the server-side GitHub Actions runner. Do not put it in HTML, JavaScript, a committed configuration file, an issue, or a pull request. Provider API usage may incur charges; check the provider's pricing and usage limits before enabling the schedule.
 
