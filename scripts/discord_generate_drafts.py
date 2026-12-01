@@ -23,8 +23,8 @@ def main() -> int:
         print("AI_API_KEY is missing. Add it under repository Settings > Secrets and variables > Actions.")
         return 2
 
-    base_url = os.environ.get("AI_BASE_URL", "https://api.openai.com/v1").strip()
-    model = os.environ.get("AI_MODEL", "gpt-4o-mini").strip()
+    base_url = (os.environ.get("AI_BASE_URL") or "https://api.openai.com/v1").strip()
+    model = (os.environ.get("AI_MODEL") or "gpt-4o-mini").strip()
     prompt = (
         "Create exactly 100 distinct, useful short-form Discord educational posts for "
         "Redeemed Hacker Pro, an online cybersecurity and digital-safety education agency. "
