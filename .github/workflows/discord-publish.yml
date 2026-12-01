@@ -1,0 +1,41 @@
+name: Discord - Publish One Approved Message
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel_id:
+        description: "Numeric channel ID in a server where your bot is authorized"
+        required: true
+        type: string
+      message:
+        description: "One reviewed message to publish (maximum 2000 characters)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-single-message-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'redeemedhackerpros/redeemedhackerpro-website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Publish the approved message
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ inputs.channel_id }}
+          DISCORD_MESSAGE: ${{ inputs.message }}
+        run: python scripts/discord_publish.py

@@ -1,0 +1,76 @@
+name: Discord - Generate Daily Content Drafts
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-content-drafts
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.repository == 'redeemedhackerpros/redeemedhackerpro-website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check whether AI credentials are configured
+        id: ai
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: |
+          if [ -z "$AI_API_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::AI_API_KEY is not configured; safely skipping draft generation."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out main
+        if: steps.ai.outputs.configured == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7
+        with:
+          ref: main
+
+      - name: Set up Python
+        if: steps.ai.outputs.configured == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Generate and validate 100 draft posts
+        if: steps.ai.outputs.configured == 'true'
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+        run: python scripts/discord_generate_drafts.py
+
+      - name: Create or update content-review pull request
+        if: steps.ai.outputs.configured == 'true'
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/discord-content-drafts
+          delete-branch: true
+          base: main
+          title: "Review daily Discord cybersecurity content drafts"
+          commit-message: "Generate daily Discord content drafts"
+          body: |
+            ## Daily Discord content review
+
+            This pull request contains 100 AI-assisted educational content drafts.
+            Review factual accuracy, uniqueness, brand fit, links, and suitability
+            for the intended community before using any message.
+
+            **Nothing is automatically published to Discord.** A separate,
+            manually triggered workflow sends one message to one authorized channel.
+          add-paths: |
+            content/discord-drafts/*.json
