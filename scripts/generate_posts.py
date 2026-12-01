@@ -24,8 +24,8 @@ def check(title,body,action,detail,steps,team_note):
     if len(team_note.split())<20: errors.append('small-team context of at least 20 words is required')
     all_steps=[str(step) for step in steps] if isinstance(steps,list) else []
     full_copy=' '.join([title,body,action,detail,team_note,*all_steps])
-    if re.search(r'https?://|www\\.',full_copy,re.I): errors.append('URLs disallowed in generated copy')
-    if any(re.search(p,full_copy,re.I) for p in [r'\\b100%\\s+secure\\b',r'\\bguaranteed\\s+protection\\b',r'\\bimpossible to hack\\b',r'\\bzero risk\\b']): errors.append('absolute/misleading security claim')
+    if re.search(r'https?://|www\.',full_copy,re.I): errors.append('URLs disallowed in generated copy')
+    if any(re.search(p,full_copy,re.I) for p in [r'\b100%\s+secure\b',r'\bguaranteed\s+protection\b',r'\bimpossible to hack\b',r'\bzero risk\b']): errors.append('absolute/misleading security claim')
     return errors
 def render(title,category,body,action,date,detail,steps,team_note):
     steps_html=''.join(f'<li>{html.escape(str(step))}</li>' for step in steps)
