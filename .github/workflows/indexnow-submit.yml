@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - ".github/workflows/indexnow-submit.yml"
       - "**.html"
       - "sitemap.xml"
       - "robots.txt"
