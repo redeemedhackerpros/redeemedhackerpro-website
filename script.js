@@ -2,6 +2,24 @@
 (() => {
   "use strict";
 
+  // Metricool website analytics (shared by every page loading /script.js).
+  // Load the tracker once and initialise the RHP tracking hash after it is ready.
+  if (!window.__rhpMetricoolLoaded) {
+    window.__rhpMetricoolLoaded = true;
+    const trackerScript = document.createElement("script");
+    trackerScript.type = "text/javascript";
+    trackerScript.async = true;
+    trackerScript.src = "https://tracker.metricool.com/resources/be.js";
+    trackerScript.onload = () => {
+      if (window.beTracker && typeof window.beTracker.t === "function") {
+        window.beTracker.t({
+          hash: "d2256882b2be0993a03a3c11b42e20f1"
+        });
+      }
+    };
+    document.head.appendChild(trackerScript);
+  }
+
   // Mobile navigation
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#primary-nav");
