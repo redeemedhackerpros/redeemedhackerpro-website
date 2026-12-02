@@ -607,6 +607,14 @@
       "category": "Crypto & Wallet Safety",
       "path": "posts/2026/11/match-the-network-to-the-receiving-wallet-2eccdd76.html",
       "content_hash": "38237790b8f4f369a04b4f3a41a14d9ebb4b1d1cf3440fbb1651b5a9b8963df7"
+    },
+    {
+      "date": "2026-12-02",
+      "topic": "Read a transaction hash on the correct chain",
+      "title": "Read a transaction hash on the correct chain",
+      "category": "Crypto Transaction Education",
+      "path": "posts/2026/12/read-a-transaction-hash-on-the-correct-chain-b3e7a3b9.html",
+      "content_hash": "3f89bb1b86f986397d011e0409c638af777923bcda00e2a469c05e59b6e5693c"
     }
   ],
   "daily_counts": {
@@ -658,6 +666,7 @@
     "2026-11-27": 0,
     "2026-11-28": 0,
     "2026-11-29": 0,
-    "2026-11-30": 2
+    "2026-11-30": 2,
+    "2026-12-02": 1
   }
 }
